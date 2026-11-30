@@ -247,6 +247,7 @@ menulist,
 	gap: 6px !important;
 	label {
 		margin: 0 !important;
+		translate: 0 1px !important;
 	}
 }
 
