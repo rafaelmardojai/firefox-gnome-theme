@@ -91,40 +91,34 @@ toolbarspring {
 	width: 24px !important;
 }
 
-/* URL bar results */
+/* URL bar results
+Fixed for Firefox 161.0
+.urlbarView used to rely on the child elements to draw the background.
+Broken in 161.0 and the proposed fix on the issue wasn't working either. 
+*/
+
 .urlbarView {
-	background: transparent !important;
-	color: var(--gnome-window-color) !important;
-	margin: 12px 0 0 0 !important;
-    position: absolute !important;
-	width: 100% !important;
-	/* 157 pads the top for its joint background. With overflow: clip that
-	 * leaves the box taller than the body and clips the body's shadow. */
-	padding-top: 0 !important;
-	box-shadow: var(--gnome-menu-shadow) !important;
-	border-radius: var(--gnome-popover-radius) !important;
-}
-
-/* 157 paints a joint background behind the input and the view, with a violet
- * shadow. GNOME keeps the popover a surface of its own. */
-.urlbarView-background {
-	background: transparent !important;
-	box-shadow: none !important;
-	border: 0 !important;
-}
-
-/* 158 drops .urlbarView-body-outer, which is where the surface was painted,
- * so the view came out with nothing behind it. The joint background is the
- * only one left, square it up with the view. */
-.urlbarView:not(:has(> .urlbarView-body-outer)) > .urlbarView-background {
 	background: var(--gnome-menu-background) !important;
-	border-radius: var(--gnome-popover-radius) !important;
-	clip-path: none !important;
-	inset: 0 !important;
+	color: var(--gnome-window-color) !important;
+	position: absolute !important;
+	inset-inline: 0 !important;
+	width: 100% !important;
+	margin: 6px 0 0 0 !important;
+	padding: 0 !important;
+	box-shadow: var(--gnome-menu-shadow) !important;
+	border: 1px solid var(--gnome-menu-separator-color) !important;
+	border-radius: 12px !important;
+	overflow: clip !important;
 }
-/* The padding lived on the body too. */
-.urlbarView:not(:has(> .urlbarView-body-outer)) > .urlbarView-results {
-	padding: var(--gnome-menu-padding) calc(var(--gnome-menu-padding) + 2px) !important;
+
+.urlbarView-background {
+	display: none !important;
+}
+
+.urlbarView-results {
+	padding: var(--gnome-menu-padding, 6px) !important;
+	margin: 0 !important;
+	gap: 2px;
 }
 
 .urlbarView-body-outer {
@@ -138,9 +132,7 @@ toolbarspring {
 	border: 0 !important;
 }
 
-.urlbarView-results {
-	padding: 0 !important;
-}
+/* Removed inner padding */
 
 .urlbarView-row {
 	/* GNOME list rows are inset and rounded, like menu items */
