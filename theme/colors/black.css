@@ -8,7 +8,8 @@
 	:root {
 		/* Accent */
 		--gnome-accent-bg: #1161CB;
-		--gnome-accent: #1161CB;
+		/* Accent as text (links) needs the light tone to read on black */
+		--gnome-accent: #78aeed;
 
 		--gnome-toolbar-star-button: var(--gnome-palette-yellow-1);
 
