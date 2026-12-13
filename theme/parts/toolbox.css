@@ -164,7 +164,6 @@ link[href="chrome://global/content/elements/moz-message-bar.css"] ~ .container {
 #PersonalToolbar {
 	padding: var(--gnome-toolbar-padding) !important;
 	padding-top: 0 !important;
-	--bookmarks-toolbar-overlapping-browser-height: auto;
 }
 #PlacesToolbar toolbarseparator {
 	border-top: 0 !important;
