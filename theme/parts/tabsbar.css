@@ -621,6 +621,17 @@ tab-split-view-wrapper {
 		margin-inline: calc(var(--gnome-toolbar-spacing) / 2) !important;
 		column-gap: calc(var(--split-view-tab-padding-inline) * 2) !important;
 
+		/* Firefox pads the pair and pulls its tabs back up over that padding.
+		 * The padding is gone here, so the pull only pushed them below the
+		 * tabs next to them, and the group line with them. */
+		> .tabbrowser-tab {
+			margin-block: 0 !important;
+		}
+
+		.tab-group-line {
+			inset-block-end: var(--tab-group-line-toolbar-border-distance) !important;
+		}
+
 		/* Not in collapsed tab-group */
 		:not([collapsed]) > & {
 			> .tabbrowser-tab  {
@@ -672,6 +683,12 @@ tab-group {
 
 		.tab-group-line {
 			inset-inline-start: calc((var(--gnome-toolbar-padding) - var(--tab-group-line-thickness)) / 2) !important;
+		}
+
+		/* A split pair is inset like any other tab (see Split tabs above), its
+		 * line steps back by that inset to stay in the gutter. */
+		> tab-split-view-wrapper .tab-group-line {
+			inset-inline-start: calc((var(--gnome-toolbar-padding) - var(--tab-group-line-thickness)) / 2 - var(--gnome-toolbar-padding)) !important;
 		}
 	}
 }
@@ -1115,7 +1132,11 @@ tab-group {
 		tab-group[collapsed] > .tabbrowser-tab {
 			padding-block-end: 0 !important;
 		}
-		
+		/* A split pair has a margin instead, it flips the same way */
+		tab-split-view-wrapper {
+			margin-block: var(--gnome-toolbar-padding) 0 !important;
+		}
+
 		/* Move tab group line to top, keeping Firefox's distance to the edge */
 		.tab-group-label-container::after {
 			inset: var(--tab-group-line-toolbar-border-distance) 0 auto !important;
