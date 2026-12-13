@@ -29,7 +29,10 @@
 
 		/* Header bar */
 		--gnome-headerbar-background: #000000;
-		--gnome-headerbar-shade-color: rgba(0, 0, 0, 0.9);
+		/* A dark shade vanishes on a black headerbar and turns into a hard
+		 * black line on the private one; lift the separators instead. */
+		--gnome-headerbar-shade-color: color-mix(in srgb, white 12%, var(--gnome-headerbar-background));
+		--gnome-sidebar-border-color: color-mix(in srgb, white 12%, var(--gnome-headerbar-background));
 
 		/* Toolbars */
 		--gnome-toolbar-icon-fill: #eeeeec;
