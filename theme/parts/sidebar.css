@@ -286,6 +286,27 @@ moz-button.menu-button {
 	--card-header-background-color: transparent !important;
 }
 
+/* Promos in the panels (e.g. "import your history") use Firefox's violet
+ * "vibrant" style. Show them as a plain card like the rest of the panel. */
+moz-promo {
+	--promo-background-color-vibrant: var(--gnome-card-background) !important;
+	--promo-border-color-vibrant: transparent !important;
+	--promo-message-text-color-vibrant: var(--gnome-window-color) !important;
+	--promo-border-radius: var(--gnome-card-radius) !important;
+}
+
+/* The empty state ("your browsing trail starts here") is the only card with
+ * an outline, 24% white in dark mode. Match the borderless cards around it. */
+@-moz-document url-prefix("chrome://browser/content/sidebar/") {
+	/* ::part() does not match from here; the user sheet reaches the shadow
+	 * tree itself, so address the element directly. */
+	card-container > [slot="main"][part~="container"] {
+		background-color: var(--gnome-card-background) !important;
+		border: 0 !important;
+		border-radius: var(--gnome-card-radius) !important;
+	}
+}
+
 /* Every row in those panels is an anchor, and global.css paints anchors in the
  * accent colour. A list entry is not a link in running text, so it takes the
  * text colour of the panel. */
