@@ -158,16 +158,20 @@ link[href="chrome://browser/content/sidebar/sidebar-main.css"] + .wrapper {
 		padding: 0 !important;
 	}
 }
+/* Panel title row: a headerbar, 6px around a regular button (46px tall),
+ * with the close button flush with the edge like in GNOME headerbars. */
 #sidebar-panel-header {
 	padding-block: 0 !important;
-	padding-inline: var(--gnome-content-padding) !important;
+	padding-inline: var(--gnome-toolbar-padding) !important;
 }
 .sidebar-panel-heading {
 	margin: 0 !important;
-	padding-block: var(--gnome-content-padding) !important;
+	padding-block: var(--gnome-toolbar-padding) !important;
+	font-size: 1em !important;
 
 	> h4 {
 		margin: 0 !important;
+		padding-inline-start: calc(var(--gnome-content-padding) - var(--gnome-toolbar-padding)) !important;
 	}
 }
 sidebar-panel-header {
