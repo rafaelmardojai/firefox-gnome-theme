@@ -5,26 +5,51 @@
         --background-color-canvas: var(--gnome-private-in-content-page-background) !important;
         /* Used by headings in promo boxes Firefox shows (like an ad for Firefox Focus) */
         --text-color: var(--gnome-private-text-primary-color) !important;
-        
+
         background: var(--background-color-canvas) !important;
+        /* Firefox pins the page to dark and white text; follow the system
+         * like the rest of the theme does. */
+        color-scheme: light dark !important;
+        color: var(--gnome-private-text-primary-color) !important;
     }
 
     .wordmark {
         fill: var(--gnome-private-wordmark) !important;
     }
-    
+
     .showPrivate {
         color: var(--gnome-private-text-primary-color);
     }
 
-    .info-border {
-        background: var(--gnome-card-background) !important;
-        box-shadow: var(--gnome-card-shadow) !important;
-        padding: 0 !important;
+    @media (prefers-color-scheme: light) {
+        /* The search field is a fixed dark violet in Firefox. Give it a
+         * light tint matching the private headerbar. */
+        content-search-handoff-ui {
+            --content-search-handoff-ui-background-color: #e9dff7 !important;
+            --content-search-handoff-ui-color: var(--gnome-private-text-primary-color) !important;
+            --content-search-handoff-ui-fill: var(--gnome-private-text-primary-color) !important;
+            --content-search-handoff-ui-caret-color: var(--gnome-private-text-primary-color) !important;
+            --content-search-handoff-ui-unfocused-border-color: #d3c3ec !important;
+        }
 
-        .info {
-            background: none !important;
-            box-shadow: none !important;
+        /* The fox tail is 25% black, soft on dark but a hard grey here */
+        html.private body::before {
+            opacity: 0.25;
+        }
+    }
+
+    /* Before Nova the info text sat in a box; give it a GNOME card.
+     * Nova shows it as plain centred text, which is left alone. */
+    @media not -moz-pref("browser.nova.enabled") {
+        .info-border {
+            background: var(--gnome-card-background) !important;
+            box-shadow: var(--gnome-card-shadow) !important;
+            padding: 0 !important;
+
+            .info {
+                background: none !important;
+                box-shadow: none !important;
+            }
         }
     }
 }
