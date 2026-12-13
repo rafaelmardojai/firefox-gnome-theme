@@ -7,13 +7,13 @@
  * inherited design tokens. Without this the sidebar search fields keep
  * Firefox's 32px/8px white box instead of the GNOME entry. */
 :root {
-	--input-text-min-height: var(--gnome-entry-height) !important;
-	--input-text-border-radius: var(--gnome-entry-radius) !important;
+	--input-min-height: var(--gnome-entry-height) !important;
+	--input-border-radius: var(--gnome-entry-radius) !important;
 	--input-search-border-radius: var(--gnome-entry-radius) !important;
-	--input-text-background-color: var(--gnome-entry-background) !important;
+	--input-background-color: var(--gnome-entry-background) !important;
 	--input-text-color: var(--gnome-entry-color) !important;
-	--input-text-border: 0 !important;
-	--input-text-icon-size: var(--icon-size) !important;
+	--input-border: 0 !important;
+	--input-icon-size: var(--icon-size) !important;
 }
 
 /* Text selection
@@ -69,7 +69,7 @@ link[href="chrome://global/content/elements/moz-input-common.css"] ~ * #input:no
 
 	/* Keep the room moz-input-search needs for its icon */
 	&.with-icon {
-		padding-inline-start: calc(2 * var(--space-medium, 12px) + var(--input-search-icon-size, var(--input-text-icon-size, 16px))) !important;
+		padding-inline-start: calc(2 * var(--space-medium, 12px) + var(--input-search-icon-size, var(--input-icon-size, 16px))) !important;
 	}
 
 	&:-moz-window-inactive {
