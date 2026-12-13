@@ -579,8 +579,11 @@ tab-split-view-wrapper {
 	&:not([hasactivetab]) > .tabbrowser-tab {
 		/* The line sits on the tab and runs the full height of the row.
 		 * Drawn separately instead, like the separators between tabs: same
-		 * colour, 1px, stopping where the tab does. */
-		border-inline-start-color: transparent !important;
+		 * colour, 1px, stopping where the tab does. Newer Firefox puts the
+		 * line on the tab stack instead of the tab. */
+		&, > .tab-stack {
+			border-inline-start-color: transparent !important;
+		}
 
 		&:last-child {
 			position: relative;
@@ -597,7 +600,7 @@ tab-split-view-wrapper {
 		}
 
 		/* Stacked, in a narrow strip, the halves are divided the other way. */
-		&:first-child {
+		&:first-child, &:first-child > .tab-stack {
 			border-block-end-color: var(--gnome-tabbar-tab-separator-color) !important;
 		}
 	}
