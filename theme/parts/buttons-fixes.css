@@ -21,7 +21,6 @@ link[href="chrome://global/skin/menulist.css"] ~ dropmarker {
 
 /* Remove the header bar buttons' hover styles */
 #nav-bar {
-	--toolbarbutton-active-background: transparent !important;
 	--toolbarbutton-hover-background: transparent !important;
 }
 
@@ -80,11 +79,6 @@ dropmarker:not([native]) {
 }
 
 /* Fix library animation */
-#library-animatable-box  {
-	--library-button-height: 46px !important;
-	--library-icon-x: 1716px !important;
-	/*--library-icon-x: 1715.9833984375px !important;*/
-}
 #library-button[animate] > .toolbarbutton-icon {
 	fill: transparent !important;
 }
