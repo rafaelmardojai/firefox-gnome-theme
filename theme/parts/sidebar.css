@@ -105,6 +105,19 @@ link[href="chrome://browser/content/sidebar/sidebar-main.css"] + .wrapper {
 	padding: var(--gnome-toolbar-padding) !important;
 }
 
+/* The HTML panels (history, synced tabs) build their own search row with
+ * rem-based insets, so the entry sat 9px further in and 6px higher than in
+ * the bookmarks panel. Put them on the same toolbar padding. */
+@-moz-document url-prefix("chrome://browser/content/sidebar/") {
+	.options-container {
+		padding: var(--gnome-toolbar-padding) !important;
+		margin-block-end: 0 !important;
+	}
+	.sidebar-panel-scrollable-content {
+		padding-inline: var(--gnome-toolbar-padding) !important;
+	}
+}
+
 /* Separator
  * Painted as an opaque 1px background rather than a translucent border: the
  * two splitters sit on different surfaces, so a translucent line came out
