@@ -26,8 +26,11 @@
 	-moz-context-properties: fill, fill-opacity;
   }
 
-/* Hide tabsbar default private browsing indicator */
-.private-browsing-indicator-with-label {
+/* Hide tabsbar default private browsing indicator. The headerbar
+ * watermark above replaces it. Since 162 there is also an icon-only
+ * button; it keeps the tabsbar visible with gnomeTheme.hideSingleTab. */
+.private-browsing-indicator-with-label,
+.private-browsing-indicator-button {
 	display: none !important;
 }
 
