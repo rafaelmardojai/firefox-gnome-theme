@@ -64,7 +64,10 @@
 		--gnome-accent-fg: #78aeed;
 		/* Headerbar */
 		--gnome-headerbar-background: #252F49 !important;
-		/* Tabs */	
+		/* Sidebar, tinted like the headerbar */
+		--gnome-sidebar-background: #283249;
+		--gnome-secondary-sidebar-background: #222b40;
+		/* Tabs */
 		--gnome-tabbar-tab-hover-background: #343e56; /* Hardcoded color */
 		--gnome-tabbar-tab-active-background: #343e56; /* Hardcoded color */
 		--gnome-tabbar-tab-active-background-contrast: #495675; /* Hardcoded color */
