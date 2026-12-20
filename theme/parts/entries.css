@@ -129,9 +129,16 @@ link[href="chrome://global/content/elements/moz-input-common.css"] ~ * #input:no
 #notification-popup-box:hover:not([open]),
 .urlbar-page-action:hover:not([open]),
 .urlbar-page-action:hover:not([open]) .urlbar-icon,
-.urlbar-icon:not([disabled]):hover {
+.urlbar-icon:not(.urlbar-go-button):not([disabled]):hover {
+	fill-opacity: 1 !important;
+}
+
+.identity-box-button:hover:not([open]),
+#tracking-protection-icon-container:hover:not([open]),
+#notification-popup-box:hover:not([open]),
+.urlbar-page-action:hover:not([open]) .urlbar-icon,
+.urlbar-icon:not(.urlbar-go-button):not([disabled]):hover {
 	background: none !important;
-	fill-opacity: 1 !important;	
 }
 
 .identity-box-button:hover:active,
@@ -144,8 +151,18 @@ link[href="chrome://global/content/elements/moz-input-common.css"] ~ * #input:no
 .urlbar-page-action[open],
 .urlbar-page-action:hover:active .urlbar-icon,
 .urlbar-page-action[open] .urlbar-icon {
+	fill-opacity: 1 !important;
+}
+
+.identity-box-button:hover:active,
+.identity-box-button[open],
+#tracking-protection-icon-container:hover:active,
+#tracking-protection-icon-container[open],
+#notification-popup-box:hover:active,
+#notification-popup-box[open],
+.urlbar-page-action:hover:active .urlbar-icon,
+.urlbar-page-action[open] .urlbar-icon {
 	background: none !important;
-	fill-opacity: 1 !important;	
 }
 
 /* Entries fixes */

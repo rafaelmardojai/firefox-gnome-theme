@@ -82,7 +82,6 @@ menulist,
 #viewButton,
 .close-icon:not(.tab-close-button),
 button.close,
-.menulist-label-box,
 .expander-down, .expander-up,
 .notification-button,
 #identity-popup-security-expander,
@@ -152,6 +151,19 @@ button.close,
 	}
 	
 	&[_moz-menuactive] {
+		outline: 2px solid var(--gnome-focus-border-color) !important;
+		outline-offset: -2px !important;
+	}
+}
+
+/* Dropdown buttons stay readable when open on elevated popover surfaces */
+menulist:not([disabled]) {
+	&[open],
+	&[open]:hover {
+		background-color: var(--gnome-button-hover-background) !important;
+	}
+
+	&:focus-visible {
 		outline: 2px solid var(--gnome-focus-border-color) !important;
 		outline-offset: -2px !important;
 	}

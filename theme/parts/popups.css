@@ -91,41 +91,73 @@ panel:not([remote]) {
 
 /* Menus */
 menupopup:where(:not(.in-menulist)) {
+	--panel-padding: var(--gnome-menu-padding) 0 !important;
 	appearance: none !important;	
 	color: var(--gnome-window-color) !important;
 }
 
 menulist > menupopup {
-	appearance: auto !important;
-	color: revert !important;
-	background: revert !important;
+	appearance: none !important;
+	--panel-background-color: var(--gnome-menu-background) !important;
+	--panel-text-color: var(--gnome-menu-color) !important;
+	--panel-border-color: var(--gnome-menu-border-color) !important;
+	--panel-border-radius: var(--gnome-popover-radius) !important;
+	--panel-padding: var(--gnome-menu-padding) 0 !important;
+	--panel-box-shadow: var(--gnome-menu-shadow) !important;
+	color: var(--gnome-menu-color) !important;
+	background: transparent !important;
+	max-height: 360px !important;
+}
+
+menulist > menupopup::part(content),
+menulist > menupopup::part(arrowscrollbox) {
+	max-height: 360px !important;
+}
+
+menulist > menupopup::part(arrowscrollbox-scrollbox) {
+	max-height: 348px !important;
 }
 
 menulist > menupopup menuitem {
-	appearance: auto !important;
-	color: revert !important;
-	background: revert !important;
-	background-color: revert !important;
-	min-height: revert !important;
-	padding-inline-end: revert !important;
-	margin-inline: revert !important;
-	opacity: revert !important;
+	appearance: none !important;
+	color: var(--gnome-menu-color) !important;
+	background-color: transparent !important;
+	border-radius: var(--gnome-menu-radius) !important;
+	min-height: 32px !important;
+	padding: 4px 12px !important;
+	margin: 0 var(--gnome-menu-padding) !important;
 	font-weight: normal !important;
 }
 
+menulist > menupopup menuitem[selected="true"]:not([_moz-menuactive]) {
+	background-color: var(--gnome-hover-color) !important;
+	color: var(--gnome-menu-color) !important;
+}
+
 menulist > menupopup menuitem[_moz-menuactive]:not([disabled]) {
-	color: revert !important;
-	background: revert !important;
-	background-color: revert !important;
-	outline: revert !important;
+	color: var(--gnome-menu-color) !important;
+	background-color: var(--gnome-selected-color) !important;
+	outline: 0 !important;
+}
+
+menulist > menupopup menuitem[selected="true"][_moz-menuactive]:not([disabled]) {
+	background-color: var(--gnome-selected-hover-color) !important;
+}
+
+menulist > menupopup menuitem .menu-icon {
+	height: 16px !important;
+	width: 16px !important;
+	margin-inline-end: 8px !important;
 }
 
 menulist > menupopup menuseparator {
-	padding: revert !important;
+	padding: var(--gnome-menu-padding) 0 !important;
 }
 
 menulist > menupopup menucaption {
-	color: revert !important;
+	color: var(--gnome-menu-color) !important;
+	padding: 4px 12px !important;
+	margin: 0 var(--gnome-menu-padding) !important;
 }
 
 menuseparator {
@@ -175,11 +207,14 @@ menuitem {
 }
 
 menu, menuitem {
-	margin-inline: 0 !important;
 	&:where([_moz-menuactive]:not([disabled])) {
 		color: currentColor;
 		background-color: transparent !important;
 	}
+}
+
+menupopup:where(:not(.in-menulist)) > :is(menu, menuitem, menucaption) {
+	margin-inline: var(--gnome-menu-padding) !important;
 }
 
 menuitem[disabled]:hover, menupopup menu[disabled]:hover {

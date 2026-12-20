@@ -57,17 +57,133 @@
 
 /* Add bookmark */
 #editBookmarkPanel {
+	.panel-header {
+		padding: var(--gnome-content-padding) var(--gnome-content-padding) 0 !important;
+	}
+
 	#editBookmarkPanelContent {
-		padding: var(--gnome-menu-padding) !important;
-		
-		label {
-			margin-top: calc(var(--gnome-toolbar-spacing) * 2) !important;
+		padding: var(--gnome-content-padding) !important;
+
+		label[control] {
+			margin-top: var(--gnome-content-padding) !important;
 			margin-bottom: var(--gnome-toolbar-spacing) !important;
 		}
+
+		label.editBMPanel_nameRow {
+			margin-top: 0 !important;
+		}
 	}
-	
+
+	#editBMPanel_foldersExpander {
+		margin-inline-start: var(--gnome-toolbar-spacing) !important;
+	}
+
+	#editBMPanel_folderTreeRow {
+		margin-top: var(--gnome-toolbar-spacing) !important;
+		padding-top: 0 !important;
+	}
+
+	#editBMPanel_folderTree {
+		background-color: var(--gnome-card-background) !important;
+		color: var(--gnome-window-color) !important;
+		border: 1px solid var(--gnome-border-color) !important;
+		border-radius: var(--gnome-menu-radius) !important;
+		padding: 4px !important;
+		margin: 0 !important;
+		overflow: hidden !important;
+
+		&:focus-visible {
+			outline: 2px solid var(--gnome-focus-border-color) !important;
+			outline-offset: -2px !important;
+			border-color: transparent !important;
+		}
+
+		treecols,
+		treecol {
+			/* Never use visibility: collapse on treecol in XUL trees — it hides
+			 * all cell text in the column. Collapse only the header strip. */
+			min-height: 0 !important;
+			height: 0 !important;
+			max-height: 0 !important;
+			padding: 0 !important;
+			margin: 0 !important;
+			border: 0 !important;
+			background: transparent !important;
+			box-shadow: none !important;
+			overflow: hidden !important;
+		}
+
+		treechildren::-moz-tree-row {
+			border: 0 !important;
+			border-radius: var(--gnome-menu-radius) !important;
+			min-height: 30px !important;
+			outline: 0 !important;
+		}
+		treechildren::-moz-tree-row(hover) {
+			background-color: var(--gnome-hover-color) !important;
+		}
+		treechildren::-moz-tree-row(selected),
+		treechildren::-moz-tree-row(selected, focus) {
+			background-color: var(--gnome-view-selected-background) !important;
+			outline: 0 !important;
+		}
+		treechildren::-moz-tree-row(selected, hover),
+		treechildren::-moz-tree-row(selected, focus, hover) {
+			background-color: var(--gnome-view-selected-hover-background) !important;
+			outline: 0 !important;
+		}
+		treechildren::-moz-tree-row(current, focus),
+		treechildren::-moz-tree-row(selected, current, focus) {
+			outline: 0 !important;
+		}
+		treechildren::-moz-tree-cell {
+			padding-inline: 6px !important;
+		}
+		treechildren::-moz-tree-twisty {
+			margin-inline-end: 2px !important;
+		}
+		treechildren::-moz-tree-image {
+			margin-inline-end: 6px !important;
+		}
+		treechildren::-moz-tree-cell-text(selected),
+		treechildren::-moz-tree-cell-text(selected, focus),
+		treechildren::-moz-tree-image(selected),
+		treechildren::-moz-tree-image(selected, focus),
+		treechildren::-moz-tree-image(selected, focus, open),
+		treechildren::-moz-tree-twisty(selected),
+		treechildren::-moz-tree-twisty(selected, focus),
+		treechildren::-moz-tree-twisty(selected, focus, open) {
+			color: var(--gnome-window-color) !important;
+			fill: var(--gnome-window-color) !important;
+		}
+	}
+
+	#editBMPanel_newFolderBox {
+		margin-top: 8px !important;
+		padding-top: 0 !important;
+	}
+
 	#editBookmarkPanelBottomContent {
-		margin-block: calc(var(--gnome-toolbar-spacing) * 2) !important;
+		padding: 0 var(--gnome-content-padding) var(--gnome-menu-padding) !important;
+		margin: 0 !important;
+	}
+
+	#editBookmarkPanel_showForNewBookmarks {
+		align-items: center !important;
+		gap: 6px !important;
+
+		> .checkbox-label-box > .checkbox-label {
+			opacity: 0.85 !important;
+		}
+	}
+
+	.panel-footer {
+		margin: var(--gnome-menu-padding) var(--gnome-content-padding) var(--gnome-content-padding) !important;
+		gap: var(--gnome-toolbar-spacing) !important;
+
+		button {
+			margin: 0 !important;
+		}
 	}
 }
 
@@ -237,12 +353,34 @@
 }
 
 /* Translate */
-#translations-panel-translate:not(:only-child, #hack) {
-	margin: 0 !important;
+#full-page-translations-panel {
+	.translations-panel-header {
+		padding: var(--gnome-content-padding) var(--gnome-content-padding) 0 !important;
+		gap: 8px !important;
+		align-items: center !important;
+	}
+
+	.translations-panel-content {
+		padding: var(--gnome-content-padding) !important;
+	}
+
+	#full-page-translations-panel-lang-selection > label {
+		margin-block: var(--gnome-content-padding) 6px !important;
+
+		&:first-child {
+			margin-top: 0 !important;
+		}
+	}
+
+	.panel-footer {
+		margin: 0 var(--gnome-content-padding) var(--gnome-content-padding) !important;
+		gap: var(--gnome-toolbar-spacing) !important;
+	}
 }
 
-#translations-panel-lang-selection > label {
-	margin-top: var(--gnome-menu-padding) !important;
+#full-page-translations-panel-translate:not(:only-child, #hack),
+#translations-panel-translate:not(:only-child, #hack) {
+	margin: 0 !important;
 }
 
 /* Tab group manager */
