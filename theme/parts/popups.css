@@ -2,7 +2,7 @@
 
 @namespace xul "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
 
-menupopup:where(:not(.in-menulist)), panel:not(.autoscroller) {
+menupopup:where(:not(.in-menulist)), panel:not(.autoscroller), panel-list {
 	--gnome-menu-item-block-padding: 4px;
 	--gnome-menu-item-inline-padding: 12px;
 	--gnome-menu-item-padding: var(--gnome-menu-item-block-padding) var(--gnome-menu-item-inline-padding);
@@ -19,6 +19,21 @@ menupopup:where(:not(.in-menulist)), panel:not(.autoscroller) {
 	--panel-padding-block: var(--gnome-menu-padding) !important;
 	--panel-box-shadow: var(--gnome-menu-shadow) !important;
 	--panel-separator-color: var(--gnome-menu-separator-color) !important;
+	--panel-separator-padding: var(--gnome-menu-padding) 0 !important;
+	--popup-border-radius: var(--gnome-popover-radius) !important;
+	--popup-border-color: var(--gnome-menu-border-color) !important;
+	--panel-menuitem-border-radius: var(--gnome-menu-item-radius) !important;
+	--panel-menuitem-margin: var(--gnome-menu-item-margin) !important;
+	--panel-menuitem-padding: var(--gnome-menu-item-padding) !important;
+	--panel-menuitem-padding-inline: var(--gnome-menu-item-inline-padding) !important;
+
+	/* panel-list surface (HTML popover menus used in sidebars and Firefox 157–162 UI) */
+	--panel-list-background-color: var(--gnome-menu-background) !important;
+	--panel-list-text-color: var(--gnome-menu-color) !important;
+	--panel-list-border-color: transparent !important;
+	--panel-list-border-radius: var(--gnome-popover-radius) !important;
+	--panel-list-box-shadow: var(--gnome-menu-shadow) !important;
+	--panel-list-padding-block: var(--gnome-menu-padding) !important;
 
 	/* Menu items (shared by context menus and popovers since Firefox 156) */
 	--menuitem-padding: var(--gnome-menu-item-padding) !important;
@@ -38,12 +53,29 @@ menupopup:where(:not(.in-menulist)), panel:not(.autoscroller) {
 	--button-background-color-active: var(--gnome-selected-active-color) !important;
 	--button-background-color-ghost-hover: var(--gnome-selected-color) !important;
 	--button-background-color-ghost-active: var(--gnome-selected-active-color) !important;
+	--button-background-color-menu: transparent !important;
+	--button-background-color-menu-hover: var(--gnome-selected-color) !important;
+	--button-background-color-menu-active: var(--gnome-selected-active-color) !important;
+	--button-text-color-menu: var(--gnome-menu-color) !important;
+	--button-text-color-menu-hover: var(--gnome-menu-color) !important;
+	--button-text-color-menu-active: var(--gnome-menu-color) !important;
 
 	/* Panel item buttons */
 	--panel-item-padding: var(--gnome-menu-item-padding) !important;
 	--panel-item-button-border-radius: var(--gnome-menu-item-radius) !important;
 	--panel-item-button-margin: var(--gnome-menu-item-margin) !important;
 	--panel-item-button-padding: var(--gnome-menu-item-padding) !important;
+	--panel-item-button-padding-inline-start: calc(var(--gnome-menu-item-inline-padding) + var(--icon-size, 16px)) !important;
+	--panel-item-button-padding-inline-start-offset: 8px !important;
+}
+
+panel-list:not([inxulpanel]) {
+	border: 0 !important;
+}
+
+panel-item::part(button) {
+	align-items: center !important;
+	min-height: 32px !important;
 }
 
 panel:not([remote]) {
@@ -211,7 +243,7 @@ panel toolbarseparator {
 
 /* Menu buttons */
 menuitem, menupopup menu, panelview .toolbarbutton-1,
-.subviewbutton:not(#appMenu-fxa-label2, .toolbaritem-combined-buttons, .remote-tabs-close-button),
+.subviewbutton:not(#appMenu-fxa-label2, #appMenu-nova-fxa-label, .toolbaritem-combined-buttons, .remote-tabs-close-button),
 .widget-overflow-list .toolbarbutton-1 {
 	color: var(--gnome-window-color) !important;
 	min-height: 32px !important;

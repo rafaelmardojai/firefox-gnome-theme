@@ -255,6 +255,15 @@ button.close::before {
 	moz-button.close {
 		--message-bar-icon-close-url: var(--gnome-icon-window-close-symbolic) !important;
 	}
+	/* megalist.html sets `Content-Security-Policy: default-src chrome: resource:;`
+	 * which blocks data: SVG URLs injected through custom properties into the
+	 * author stylesheet moz-message-bar.css. Keep Firefox's chrome:// close icon
+	 * there so the dismiss button never renders blank. */
+	@-moz-document url("chrome://global/content/megalist/megalist.html") {
+		moz-button.close {
+			--message-bar-icon-close-url: url("chrome://global/skin/icons/close.svg") !important;
+		}
+	}
 
 	/* Window buttons */
 	:root[customtitlebar] .titlebar-buttonbox .titlebar-close .toolbarbutton-icon {

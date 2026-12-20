@@ -19,7 +19,8 @@
 		font-weight: 400 !important;
 	}
 }
-#appMenu-fxa-label2 {
+#appMenu-fxa-label2,
+#appMenu-nova-fxa-label {
 	margin: 0 !important;
 	padding: var(--menuitem-padding) !important;
 	
@@ -150,6 +151,12 @@
 }
 
 /* Trust panel */
+#trustpanel-popup {
+	--trustpanel-highlight-bg: color-mix(in srgb, var(--gnome-accent-bg) 16%, transparent) !important;
+	--trustpanel-card-border-color: var(--gnome-border-color) !important;
+	--trustpanel-card-divider-color: var(--gnome-border-color) !important;
+}
+
 #trustpanel-popup-connection {
 	gap: 6px !important;
 }
