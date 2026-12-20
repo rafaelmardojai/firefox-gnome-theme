@@ -19,27 +19,34 @@
 	--gnome-icon-edit-find-symbolic: url("moz-icon://stock/edit-find-symbolic?size=dialog") !important;
 	--gnome-icon-edit-paste-symbolic: url("moz-icon://stock/edit-paste-symbolic?size=dialog") !important;
 	--gnome-icon-folder-download-symbolic: url("moz-icon://stock/folder-download-symbolic?size=dialog") !important;
+	--gnome-icon-folder-open-symbolic: url("moz-icon://stock/folder-open-symbolic?size=dialog") !important;
+	--gnome-icon-folder-saved-search-symbolic: url("moz-icon://stock/folder-saved-search-symbolic?size=dialog") !important;
 	--gnome-icon-go-next-symbolic: url("moz-icon://stock/go-next-symbolic?size=dialog") !important;
 	--gnome-icon-go-previous-symbolic: url("moz-icon://stock/go-previous-symbolic?size=dialog") !important;
+	--gnome-icon-mail-send-receive-symbolic: url("moz-icon://stock/mail-send-receive-symbolic?size=dialog") !important;
 	--gnome-icon-mail-unread-symbolic: url("moz-icon://stock/mail-unread-symbolic?size=dialog") !important;
 	--gnome-icon-open-menu-symbolic: url("moz-icon://stock/open-menu-symbolic?size=dialog") !important;
 	--gnome-icon-pan-down-symbolic: url("moz-icon://stock/pan-down-symbolic?size=dialog") !important;
-	--gnome-icon-pan-down-symbolic: url("moz-icon://stock/pan-down-symbolic?size=dialog") !important;
+	--gnome-icon-phone-symbolic: url("moz-icon://stock/phone-symbolic?size=dialog") !important;
 	--gnome-icon-preferences-system-symbolic: url("moz-icon://stock/preferences-system-symbolic?size=dialog") !important;
 	--gnome-icon-preferences-system-time-symbolic: url("moz-icon://stock/preferences-system-time-symbolic?size=dialog") !important;
 	--gnome-icon-printer-symbolic: url("moz-icon://stock/printer-symbolic?size=dialog") !important;
 	--gnome-icon-process-stop-symbolic: url("moz-icon://stock/process-stop-symbolic?size=dialog") !important;
 	--gnome-icon-starred-symbolic: url("moz-icon://stock/starred-symbolic?size=dialog") !important;
 	--gnome-icon-tab-new-symbolic: url("moz-icon://stock/tab-new-symbolic?size=dialog") !important;
+	--gnome-icon-user-bookmarks-symbolic: url("moz-icon://stock/user-bookmarks-symbolic?size=dialog") !important;
 	--gnome-icon-user-home-symbolic: url("moz-icon://stock/user-home-symbolic?size=dialog") !important;
 	--gnome-icon-view-fullscreen-symbolic: url("moz-icon://stock/view-fullscreen-symbolic?size=dialog") !important;
+	--gnome-icon-view-list-bullet-symbolic: url("moz-icon://stock/view-list-bullet-symbolic?size=dialog") !important;
 	--gnome-icon-view-refresh-symbolic: url("moz-icon://stock/view-refresh-symbolic?size=dialog") !important;
 	--gnome-icon-view-restore-symbolic: url("moz-icon://stock/view-restore-symbolic?size=dialog") !important;
+	--gnome-icon-view-sort-ascending-symbolic: url("moz-icon://stock/view-sort-ascending-symbolic?size=dialog") !important;
 	--gnome-icon-window-close-symbolic: url("moz-icon://stock/window-close-symbolic?size=dialog") !important;
 	--gnome-icon-window-maximize-symbolic: url("moz-icon://stock/window-maximize-symbolic?size=dialog") !important;
 	--gnome-icon-window-minimize-symbolic: url("moz-icon://stock/window-minimize-symbolic?size=dialog") !important;
 	--gnome-icon-window-new-symbolic: url("moz-icon://stock/window-new-symbolic?size=dialog") !important;
 	--gnome-icon-window-restore-symbolic: url("moz-icon://stock/window-restore-symbolic?size=dialog") !important;
+	--gnome-icon-x-office-calendar-symbolic: url("moz-icon://stock/x-office-calendar-symbolic?size=dialog") !important;
 	--gnome-icon-zoom-in-symbolic: url("moz-icon://stock/zoom-in-symbolic?size=dialog") !important;
 	--gnome-icon-zoom-out-symbolic: url("moz-icon://stock/zoom-out-symbolic?size=dialog") !important;
 }
@@ -49,6 +56,9 @@
 .close-icon,
 #nav-bar #back-button .toolbarbutton-icon,
 #nav-bar #forward-button .toolbarbutton-icon,
+#placesToolbar #back-button .toolbarbutton-icon,
+#placesToolbar #forward-button .toolbarbutton-icon,
+#placesMenu > menu > .menu-icon,
 #PanelUI-menu-button .toolbarbutton-icon,
 #new-tab-button .toolbarbutton-icon,
 #tabs-newtab-button  .toolbarbutton-icon,

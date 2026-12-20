@@ -178,6 +178,9 @@ button.close::before {
 		width: 16px !important;
 		height: 16px !important;
 	}
+	treechildren:-moz-locale-dir(rtl)::-moz-tree-twisty(closed) {
+		list-style-image: var(--gnome-icon-pan-start-symbolic) !important;
+	}
 	.item.client .item-twisty-container {
 		background-image: var(--gnome-icon-pan-end-symbolic) !important;
 	}
@@ -188,13 +191,81 @@ button.close::before {
 		background-image: var(--gnome-icon-pan-down-symbolic) !important;
 	}
 
-	treechildren::-moz-tree-image(title, container),
-	treechildren::-moz-tree-image(title, open) {
+	treechildren::-moz-tree-image(title, container) {
 		list-style-image: var(--gnome-icon-folder-symbolic) !important;
 	}
-	treechildren::-moz-tree-image(title, query, dayContainer),
+	treechildren::-moz-tree-image(title, container, open) {
+		list-style-image: var(--gnome-icon-folder-open-symbolic) !important;
+	}
+	treechildren::-moz-tree-image(query) {
+		list-style-image: var(--gnome-icon-folder-saved-search-symbolic) !important;
+	}
+	treechildren::-moz-tree-image(title, query, folder),
+	treechildren::-moz-tree-image(title, query, hostContainer) {
+		list-style-image: var(--gnome-icon-folder-symbolic) !important;
+	}
+	treechildren::-moz-tree-image(title, query, folder, open),
+	treechildren::-moz-tree-image(title, query, hostContainer, open) {
+		list-style-image: var(--gnome-icon-folder-open-symbolic) !important;
+	}
 	treechildren::-moz-tree-image(query, OrganizerQuery_history____v) {
 		list-style-image: var(--gnome-icon-preferences-system-time-symbolic) !important;
+	}
+	treechildren::-moz-tree-image(title, query, dayContainer) {
+		list-style-image: var(--gnome-icon-x-office-calendar-symbolic) !important;
+	}
+	treechildren::-moz-tree-image(query, OrganizerQuery_downloads__v) {
+		list-style-image: var(--gnome-icon-folder-download-symbolic) !important;
+	}
+	treechildren::-moz-tree-image(title, query, tagContainer),
+	treechildren::-moz-tree-image(query, OrganizerQuery_tags_______v) {
+		list-style-image: var(--gnome-icon-tag-symbolic) !important;
+	}
+	treechildren::-moz-tree-image(query, OrganizerQuery_allbms_____v) {
+		list-style-image: var(--gnome-icon-user-bookmarks-symbolic) !important;
+	}
+	treechildren::-moz-tree-image(container, queryFolder_toolbar_____),
+	treechildren::-moz-tree-image(container, open, queryFolder_toolbar_____) {
+		list-style-image: var(--gnome-icon-focus-top-bar-symbolic) !important;
+	}
+	treechildren::-moz-tree-image(container, queryFolder_menu________),
+	treechildren::-moz-tree-image(container, open, queryFolder_menu________) {
+		list-style-image: var(--gnome-icon-view-list-bullet-symbolic) !important;
+	}
+	treechildren::-moz-tree-image(container, queryFolder_mobile______),
+	treechildren::-moz-tree-image(container, open, queryFolder_mobile______) {
+		list-style-image: var(--gnome-icon-phone-symbolic) !important;
+	}
+	treechildren::-moz-tree-image(title, separator) {
+		list-style-image: none !important;
+	}
+
+	/* Column sort direction arrows */
+	treecol[sortDirection="ascending"]:not([hideheader="true"]) > .treecol-sortdirection {
+		list-style-image: var(--gnome-icon-pan-up-symbolic) !important;
+	}
+	treecol[sortDirection="descending"]:not([hideheader="true"]) > .treecol-sortdirection {
+		list-style-image: var(--gnome-icon-pan-down-symbolic) !important;
+	}
+
+	/* Library window toolbar icons */
+	#placesToolbar #back-button {
+		list-style-image: var(--gnome-icon-go-previous-symbolic) !important;
+	}
+	#placesToolbar #forward-button {
+		list-style-image: var(--gnome-icon-go-next-symbolic) !important;
+	}
+	#organizeButton {
+		--menuitem-icon: var(--gnome-icon-open-menu-symbolic) !important;
+	}
+	#viewMenu {
+		--menuitem-icon: var(--gnome-icon-view-sort-ascending-symbolic) !important;
+	}
+	#maintenanceButton {
+		--menuitem-icon: var(--gnome-icon-mail-send-receive-symbolic) !important;
+	}
+	#placesMenu > menu::after {
+		content: var(--gnome-icon-pan-down-symbolic) !important;
 	}
 
 	/* Menu checkbox/radio */
@@ -608,6 +679,30 @@ button.close::before {
 	.bookmark-item[container],
 	.downloadIconShow > .button-box > .button-icon {
 		list-style-image: var(--gnome-icon-folder-symbolic) !important;
+	}
+	#editBookmarkPanel menulist.folder-icon,
+	#places menulist.folder-icon {
+		list-style-image: var(--gnome-icon-folder-symbolic) !important;
+	}
+	#editBookmarkPanel .folder-icon,
+	#places .folder-icon {
+		--menuitem-icon: var(--gnome-icon-folder-symbolic) !important;
+	}
+	#editBookmarkPanel #editBMPanel_folderMenuList[selectedGuid="toolbar_____"],
+	#places #editBMPanel_folderMenuList[selectedGuid="toolbar_____"] {
+		list-style-image: var(--gnome-icon-focus-top-bar-symbolic) !important;
+	}
+	#editBookmarkPanel #editBMPanel_toolbarFolderItem,
+	#places #editBMPanel_toolbarFolderItem {
+		--menuitem-icon: var(--gnome-icon-focus-top-bar-symbolic) !important;
+	}
+	#editBookmarkPanel #editBMPanel_folderMenuList[selectedGuid="menu________"],
+	#places #editBMPanel_folderMenuList[selectedGuid="menu________"] {
+		list-style-image: var(--gnome-icon-view-list-bullet-symbolic) !important;
+	}
+	#editBookmarkPanel #editBMPanel_bmRootItem,
+	#places #editBMPanel_bmRootItem {
+		--menuitem-icon: var(--gnome-icon-view-list-bullet-symbolic) !important;
 	}
 
 	/* Text clear */
