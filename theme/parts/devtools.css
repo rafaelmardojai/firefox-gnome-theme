@@ -1,0 +1,40 @@
+/* Developer Tools browser chrome host integration */
+
+@namespace xul "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
+
+/* Clean WebKitGTK-style 1px hairline border separating the viewport from docked DevTools */
+.devtools-toolbox-iframe {
+	outline: none !important;
+
+	&.bottom-host {
+		border-block-start: 1px solid var(--gnome-toolbar-border-color) !important;
+	}
+
+	&.side-host.docked-right {
+		border-left: 1px solid var(--gnome-toolbar-border-color) !important;
+	}
+
+	&.side-host.docked-left {
+		border-right: 1px solid var(--gnome-toolbar-border-color) !important;
+	}
+}
+
+/* Keep the resize splitter unobtrusive until hovered */
+splitter.devtools-toolbox-splitter {
+	background-color: transparent !important;
+
+	&:hover {
+		background-color: var(--gnome-focus-border-color) !important;
+	}
+}
+
+/* Undocked Developer Tools window background */
+@-moz-document url("chrome://devtools/content/framework/toolbox-window.xhtml") {
+	:root {
+		background-color: #ffffff !important;
+
+		@media (prefers-color-scheme: dark) {
+			background-color: #363636 !important;
+		}
+	}
+}

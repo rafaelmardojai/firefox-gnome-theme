@@ -1,0 +1,873 @@
+/* GNOME Web (WebKitGTK Web Inspector) styling for Firefox Developer Tools */
+
+@-moz-document url-prefix("about:devtools-toolbox"),
+               url-prefix("chrome://devtools/") {
+	:root:not([forced-colors-active]) {
+		/* =====================================================================
+		 * WebKitGTK Web Inspector palette tokens (auto-adapts to DevTools
+		 * Light/Dark theme via light-dark() and :root.theme-light / .theme-dark)
+		 * ===================================================================== */
+
+		/* Neutral surfaces */
+		--webkit-bg-content: light-dark(#ffffff, #363636);
+		--webkit-bg-panel: light-dark(#ededed, #3d3d3d);
+		--webkit-bg-panel-light: light-dark(#f5f5f5, #454545);
+		--webkit-bg-intermediate: light-dark(#f7f7f7, #3b3b3b);
+		--webkit-bg-input: light-dark(#ffffff, #2b2b2b);
+		--webkit-bg-button: light-dark(#ffffff, #525252);
+		--webkit-bg-button-hover: light-dark(#e5e5e5, #5e5e5e);
+		--webkit-bg-button-active: light-dark(#d9d9d9, #6b6b6b);
+
+		/* Main tab bar (matches WebKitGTK non-macOS Web Inspector tab bar) */
+		--webkit-tabbar-bg: light-dark(
+			linear-gradient(to bottom, hsl(0 0% 78%), hsl(0 0% 72%)),
+			linear-gradient(to bottom, hsl(0 0% 12%), hsl(0 0% 10%))
+		);
+		--webkit-tabbar-tab-hover-bg: light-dark(
+			linear-gradient(to bottom, hsl(0 0% 75%), hsl(0 0% 69%)),
+			linear-gradient(to bottom, hsl(0 0% 16%), hsl(0 0% 14%))
+		);
+		--webkit-tabbar-tab-selected-bg: light-dark(
+			linear-gradient(to bottom, hsl(0 0% 87%), hsl(0 0% 82%)),
+			linear-gradient(to bottom, hsl(0 0% 23%), hsl(0 0% 21%))
+		);
+		--webkit-tabbar-border: light-dark(hsl(0 0% 65%), hsl(0 0% 33%));
+
+		/* Borders & separators */
+		--webkit-border: light-dark(hsl(0 0% 70%), hsl(0 0% 33%));
+		--webkit-border-secondary: light-dark(hsl(0 0% 87%), hsl(0 0% 27%));
+		--webkit-separator: light-dark(rgb(0 0 0 / 0.15), rgb(255 255 255 / 0.15));
+
+		/* Foreground & text */
+		--webkit-text: light-dark(#1a1a1a, #e0e0e0);
+		--webkit-text-active: light-dark(#000000, #ffffff);
+		--webkit-text-secondary: light-dark(hsl(0 0% 45%), hsl(0 0% 65%));
+		--webkit-text-tertiary: light-dark(hsl(0 0% 62%), hsl(0 0% 50%));
+		--webkit-glyph: light-dark(hsl(0 0% 30%), hsl(0 0% 80%));
+		--webkit-glyph-hover: light-dark(hsl(0 0% 15%), hsl(0 0% 98%));
+		--webkit-glyph-disabled: light-dark(hsl(0 0% 30% / 0.45), hsl(0 0% 80% / 0.4));
+
+		/* Selection & active accent */
+		--webkit-selection-bg: light-dark(hsl(212 92% 54%), hsl(219 80% 43%));
+		--webkit-selection-hover-bg: light-dark(hsl(212 92% 54% / 0.16), hsl(212 92% 54% / 0.25));
+		--webkit-accent-pill: light-dark(hsl(212 92% 54%), hsl(212 84% 58%));
+		--webkit-accent-pill-hover: light-dark(hsl(212 92% 54% / 0.35), hsl(212 84% 58% / 0.42));
+		--webkit-glyph-active: light-dark(hsl(212 92% 54%), hsl(212 100% 71%));
+
+		/* WebKitGTK syntax highlighting */
+		--webkit-syntax-tag: light-dark(hsl(309 85% 35%), hsl(299 71% 80%));
+		--webkit-syntax-attr-name: light-dark(hsl(44 53% 33%), hsl(27 100% 80%));
+		--webkit-syntax-string: light-dark(hsl(1 79% 42%), hsl(28 84% 63%));
+		--webkit-syntax-number: light-dark(hsl(248 100% 40%), hsl(276 100% 85%));
+		--webkit-syntax-keyword: light-dark(hsl(309 85% 35%), hsl(299 71% 80%));
+		--webkit-syntax-comment: light-dark(hsl(119 100% 22%), hsl(119 40% 72%));
+		--webkit-syntax-link: light-dark(hsl(240 100% 52%), hsl(223 100% 77%));
+		--webkit-syntax-regexp: light-dark(hsl(20 100% 44%), hsl(20 100% 64%));
+		--webkit-syntax-doctype: light-dark(hsl(0 0% 55%), hsl(0 0% 62%));
+		--webkit-syntax-pseudo: light-dark(hsl(0 59% 41%), hsl(0 80% 65%));
+
+		/* =====================================================================
+		 * Map Firefox DevTools core theme variables to WebKitGTK tokens
+		 * ===================================================================== */
+
+		--theme-toolbar-height: 28px !important;
+		--theme-toolbar-tall-height: 28px !important;
+		--theme-focus-outline-color: var(--webkit-glyph-active) !important;
+
+		/* Surfaces */
+		--theme-body-background: var(--webkit-bg-content) !important;
+		--theme-sidebar-background: var(--webkit-bg-content) !important;
+		--theme-body-emphasized-background: var(--webkit-bg-panel) !important;
+		--theme-body-alternate-emphasized-background: light-dark(#e8f2fe, #2f3b4d) !important;
+
+		/* Toolbars */
+		--theme-tab-toolbar-background: var(--webkit-bg-panel) !important;
+		--theme-toolbar-background: var(--webkit-bg-panel) !important;
+		--theme-toolbar-alternate-background: var(--webkit-bg-panel) !important;
+		--theme-toolbar-background-alt: var(--webkit-bg-intermediate) !important;
+		--theme-toolbar-color: var(--webkit-text) !important;
+		--theme-toolbar-selected-color: var(--webkit-text-active) !important;
+		--theme-toolbar-selected-background: transparent !important;
+		--theme-toolbar-hover: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.07)) !important;
+		--theme-toolbar-background-hover: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.07)) !important;
+		--theme-toolbar-alternate-hover: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08)) !important;
+		--theme-toolbar-hover-color: var(--webkit-text-active) !important;
+		--theme-toolbar-hover-active: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.12)) !important;
+		--theme-toolbar-selected-hover: var(--theme-toolbar-hover) !important;
+		--theme-toolbar-selected-hover-color: var(--webkit-text-active) !important;
+		--theme-toolbar-separator: var(--webkit-separator) !important;
+		--theme-toolbar-background-highlighted: light-dark(#b9dcff, hsl(219 80% 43%)) !important;
+
+		/* Toolbar & generic buttons */
+		--toolbarbutton-background: var(--webkit-bg-button) !important;
+		--toolbarbutton-hover-background: var(--webkit-bg-button-hover) !important;
+		--toolbarbutton-hover-color: var(--webkit-text-active) !important;
+		--toolbarbutton-checked-background: var(--webkit-accent-pill) !important;
+		--toolbarbutton-checked-color: #ffffff !important;
+		--theme-button-background: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.09)) !important;
+		--theme-button-active-background: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.15)) !important;
+		--theme-toolbarbutton-background: transparent !important;
+		--theme-toolbarbutton-color: var(--webkit-text) !important;
+		--theme-toolbarbutton-hover-background: var(--webkit-accent-pill-hover) !important;
+		--theme-toolbarbutton-hover-color: var(--webkit-text-active) !important;
+		--theme-toolbarbutton-checked-background: var(--webkit-accent-pill) !important;
+		--theme-toolbarbutton-checked-color: #ffffff !important;
+		--theme-toolbarbutton-checked-hover-background: var(--webkit-accent-pill) !important;
+		--theme-toolbarbutton-checked-hover-color: #ffffff !important;
+		--theme-toolbarbutton-active-background: var(--webkit-selection-bg) !important;
+
+		/* Accordion headers (Box Model, Properties, Flex, Grid, etc.) */
+		--theme-accordion-header-background: var(--webkit-bg-panel) !important;
+		--theme-accordion-header-color: var(--webkit-text) !important;
+		--theme-accordion-header-hover-background: var(--webkit-bg-panel-light) !important;
+		--theme-accordion-header-hover-color: var(--webkit-text-active) !important;
+
+		/* Selection */
+		--theme-selection-background: var(--webkit-selection-bg) !important;
+		--theme-selection-background-hover: var(--webkit-selection-hover-bg) !important;
+		--theme-selection-focus-background: light-dark(hsl(0 0% 85%), hsl(0 0% 34%)) !important;
+		--theme-selection-color: #ffffff !important;
+		--theme-text-selection-background: light-dark(hsl(210 98% 90%), hsl(230 51% 36%)) !important;
+		--theme-text-selection-unfocused-background: light-dark(hsl(0 0% 83%), rgb(255 255 255 / 0.15)) !important;
+
+		/* Splitters */
+		--theme-splitter-color: var(--webkit-border) !important;
+		--theme-emphasized-splitter-color: var(--webkit-border) !important;
+		--theme-emphasized-splitter-color-hover: light-dark(hsl(0 0% 55%), hsl(0 0% 46%)) !important;
+		--devtools-splitter-color: var(--webkit-border) !important;
+
+		/* Icons */
+		--theme-icon-color: var(--webkit-glyph) !important;
+		--theme-icon-hover-color: var(--webkit-glyph-hover) !important;
+		--theme-icon-dimmed-color: var(--webkit-glyph-disabled) !important;
+		--theme-icon-disabled-color: var(--webkit-glyph-disabled) !important;
+		--theme-icon-checked-color: var(--webkit-glyph-active) !important;
+
+		/* Text */
+		--theme-body-color: var(--webkit-text) !important;
+		--theme-text-color-strong: var(--webkit-text-active) !important;
+		--theme-text-color-alt: var(--webkit-text-secondary) !important;
+		--theme-text-color-inactive: var(--webkit-text-tertiary) !important;
+		--theme-comment: var(--webkit-syntax-comment) !important;
+		--theme-link-color: var(--webkit-syntax-link) !important;
+		--theme-internal-link-color: var(--webkit-text-secondary) !important;
+
+		/* Highlights (semantic, harmonious with WebKitGTK) */
+		--theme-highlight-blue: var(--webkit-glyph-active) !important;
+		--theme-highlight-green: var(--webkit-syntax-comment) !important;
+		--theme-highlight-purple: var(--webkit-syntax-number) !important;
+		--theme-highlight-red: light-dark(hsl(0 86% 47%), hsl(0 86% 65%)) !important;
+		--theme-highlight-orange: var(--webkit-syntax-regexp) !important;
+		--theme-highlight-pink: var(--webkit-syntax-tag) !important;
+
+		/* Popups & tooltips */
+		--theme-popup-background: light-dark(#ffffff, #3d3d3d) !important;
+		--theme-popup-color: var(--webkit-text) !important;
+		--theme-popup-border-color: var(--webkit-border) !important;
+		--theme-popup-dimmed: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.09)) !important;
+		--theme-tooltip-background: var(--theme-popup-background) !important;
+		--theme-tooltip-color: var(--webkit-text) !important;
+		--theme-arrowpanel-border-radius: 6px !important;
+		--theme-select-background: var(--webkit-bg-button) !important;
+		--theme-select-color: var(--webkit-text) !important;
+		--theme-select-hover-border-color: var(--webkit-border) !important;
+
+		/* Warnings & errors (muted WebKitGTK tones) */
+		--theme-warning-background: light-dark(hsl(51 87% 93%), hsl(21 18% 25%)) !important;
+		--theme-warning-border: light-dark(hsl(43 97% 72%), hsl(43 60% 30%)) !important;
+		--theme-warning-color: light-dark(hsl(38 80% 25%), hsl(50 96% 85%)) !important;
+		--theme-error-background: light-dark(hsl(15 100% 93%), hsl(6 23% 25%)) !important;
+		--theme-error-border: light-dark(hsl(11 85% 75%), hsl(11 55% 36%)) !important;
+		--theme-error-color: light-dark(hsl(0 86% 40%), hsl(0 84% 76%)) !important;
+
+		/* Zebra rows & search highlights */
+		--table-zebra-background: light-dark(rgb(0 0 0 / 0.03), rgb(255 255 255 / 0.035)) !important;
+		--row-striped-background: light-dark(rgb(0 0 0 / 0.03), rgb(255 255 255 / 0.035)) !important;
+		--rule-header-background-color: var(--webkit-bg-panel) !important;
+
+		/* Markup hidden / unrendered nodes (matches WebKit deemphasize-unrendered) */
+		--markup-hidden-tag-color: var(--webkit-text-secondary) !important;
+		--markup-hidden-attr-color: var(--webkit-text-secondary) !important;
+		--markup-hidden-punctuation-color: var(--webkit-text-tertiary) !important;
+		--markup-outline: light-dark(rgb(0 0 0 / 0.16), rgb(255 255 255 / 0.22)) !important;
+
+		/* WebKitGTK Box Model colors */
+		--margin-box-color: light-dark(hsla(30 88% 69% / 0.66), #b88450) !important;
+		--margin-box-border-color: light-dark(#555555, #1e1e1e) !important;
+		--margin-box-text-color: light-dark(#1a1a1a, #141414) !important;
+		--border-box-color: light-dark(hsla(44 100% 80% / 0.66), #c2aa61) !important;
+		--border-box-text-color: light-dark(#1a1a1a, #141414) !important;
+		--padding-box-color: light-dark(hsla(97 50% 67% / 0.66), #7ea66c) !important;
+		--padding-box-text-color: light-dark(#1a1a1a, #141414) !important;
+		--content-box-color: light-dark(hsla(203 55% 64% / 0.66), #6495b8) !important;
+		--content-box-border-color: light-dark(#555555, #1e1e1e) !important;
+
+		/* DOM Badges */
+		--badge-background-color: light-dark(hsl(0 0% 95% / 0.85), hsl(0 0% 30% / 0.85)) !important;
+		--badge-border-color: light-dark(rgb(0 0 0 / 0.16), rgb(255 255 255 / 0.14)) !important;
+		--badge-color: var(--webkit-text) !important;
+		--badge-interactive-background-color: light-dark(hsl(0 0% 94% / 0.9), hsl(0 0% 30% / 0.85)) !important;
+		--badge-interactive-border-color: light-dark(rgb(0 0 0 / 0.16), rgb(255 255 255 / 0.14)) !important;
+		--badge-interactive-color: var(--webkit-text) !important;
+		--badge-hover-interactive-background-color: light-dark(hsl(0 0% 88%), hsl(0 0% 38%)) !important;
+		--badge-hover-interactive-color: var(--webkit-text-active) !important;
+		--badge-active-background-color: var(--webkit-accent-pill) !important;
+		--badge-active-border-color: transparent !important;
+
+		/* Subtle thin scrollbars */
+		scrollbar-width: thin !important;
+		scrollbar-color: light-dark(hsl(0 0% 62%), hsl(0 0% 45%)) transparent !important;
+	}
+
+	/* =========================================================================
+	 * Main Toolbox Tab Bar (WebKitGTK full-width segmented tab strip)
+	 * ========================================================================= */
+
+	:root:not([forced-colors-active]) .devtools-tabbar {
+		background: var(--webkit-tabbar-bg) !important;
+		border-bottom: 1px solid var(--webkit-tabbar-border) !important;
+		min-height: 29px !important;
+		height: 29px !important;
+	}
+
+	/* Hide Firefox's 2px top tab accent line everywhere */
+	:root:not([forced-colors-active]) .devtools-tab-line {
+		display: none !important;
+	}
+
+	:root:not([forced-colors-active]) .toolbox-tabs {
+		box-sizing: border-box !important;
+		border-inline-start: 1px solid var(--webkit-tabbar-border) !important;
+		border-inline-end: 1px solid var(--webkit-tabbar-border) !important;
+	}
+
+	/* Stretch tabs evenly across the full tab bar like GNOME Web */
+	:root:not([forced-colors-active]) .devtools-tab {
+		flex: 1 1 auto !important;
+		justify-content: center !important;
+		min-height: 28px !important;
+		padding-inline: 8px !important;
+		background: transparent !important;
+		color: light-dark(rgb(0 0 0 / 0.65), rgb(255 255 255 / 0.65)) !important;
+		transition: background 120ms ease, color 120ms ease;
+
+		&.devtools-tab-icon-only {
+			flex: 0 0 auto !important;
+			min-width: 28px !important;
+			padding-inline: 0 !important;
+		}
+
+		& + .devtools-tab {
+			border-inline-start: 1px solid var(--webkit-tabbar-border) !important;
+		}
+
+		&:hover:not(.selected) {
+			background: var(--webkit-tabbar-tab-hover-bg) !important;
+			color: light-dark(rgb(0 0 0 / 0.8), rgb(255 255 255 / 0.82)) !important;
+		}
+
+		&.selected,
+		&.selected:hover {
+			background: var(--webkit-tabbar-tab-selected-bg) !important;
+			color: light-dark(rgb(0 0 0 / 0.88), rgb(255 255 255 / 0.92)) !important;
+		}
+
+		> img {
+			width: 14px !important;
+			height: 14px !important;
+			margin-inline: 0 6px !important;
+			opacity: 0.65 !important;
+			fill: currentColor !important;
+		}
+
+		&.devtools-tab-icon-only > img {
+			margin-inline: 0 !important;
+		}
+
+		&:hover > img {
+			opacity: 0.8 !important;
+		}
+
+		&.selected > img {
+			opacity: 0.92 !important;
+			fill: currentColor !important;
+		}
+
+		> .devtools-tab-label {
+			font-size: 11px !important;
+			font-weight: 500 !important;
+			line-height: 15px !important;
+			padding-inline-end: 0 !important;
+			mask-image: none !important;
+			overflow: hidden !important;
+			text-overflow: ellipsis !important;
+		}
+	}
+
+	/* Left/right utility buttons in the main tab bar */
+	:root:not([forced-colors-active]) .devtools-tabbar-button {
+		color: var(--webkit-glyph) !important;
+		min-width: 28px !important;
+		padding: 4px 5px !important;
+		border-radius: 0 !important;
+
+		&:hover {
+			background: var(--webkit-tabbar-tab-hover-bg) !important;
+			color: var(--webkit-glyph-hover) !important;
+		}
+
+		&.checked {
+			background: transparent !important;
+			color: var(--webkit-glyph-active) !important;
+		}
+
+		&::before {
+			width: 15px !important;
+			height: 15px !important;
+		}
+	}
+
+	:root:not([forced-colors-active]) #toolbox-buttons-start > .devtools-separator {
+		display: none !important;
+	}
+
+	:root:not([forced-colors-active]) #toolbox-buttons-end > .devtools-separator {
+		height: 14px !important;
+		margin-inline: 2px !important;
+		border-inline-start-color: var(--webkit-tabbar-border) !important;
+	}
+
+	/* =========================================================================
+	 * Sidebar Navigation Tab Bars (Computed / Layout / Rules / Netmonitor / etc.)
+	 * Styled with WebKitGTK's signature blue rounded pill on the active tab
+	 * ========================================================================= */
+
+	:root:not([forced-colors-active]) .tabs .tabs-navigation {
+		background: var(--webkit-bg-panel) !important;
+		border-bottom: 1px solid var(--webkit-border) !important;
+		height: 29px !important;
+		align-items: center !important;
+		padding-inline: 4px !important;
+	}
+
+	:root:not([forced-colors-active]) .tabs .tabs-navigation .tabs-menu {
+		display: flex !important;
+		align-items: center !important;
+		gap: 2px !important;
+		height: 100% !important;
+	}
+
+	:root:not([forced-colors-active]) .tabs .tabs-menu-item {
+		display: flex !important;
+		align-items: center !important;
+		background: transparent !important;
+
+		&:hover,
+		&:hover:active,
+		&.is-active,
+		&.is-active:hover {
+			background: transparent !important;
+		}
+
+		> a {
+			border: 0 !important;
+			border-radius: 3px !important;
+			padding: 2px 7px !important;
+			font-size: 11px !important;
+			font-weight: 500 !important;
+			line-height: 15px !important;
+			color: var(--webkit-text) !important;
+			transition: background 100ms ease, color 100ms ease;
+		}
+
+		&:not(.is-active):hover > a {
+			background-color: var(--webkit-accent-pill-hover) !important;
+			color: #ffffff !important;
+		}
+
+		&.is-active > a,
+		&.is-active:hover > a {
+			background-color: var(--webkit-accent-pill) !important;
+			color: #ffffff !important;
+		}
+	}
+
+	:root:not([forced-colors-active]) .all-tabs-menu {
+		width: 20px !important;
+		background-color: var(--webkit-bg-panel) !important;
+		border-inline-start: 1px solid var(--webkit-border) !important;
+
+		&:hover {
+			background-color: var(--webkit-bg-panel-light) !important;
+		}
+	}
+
+	/* =========================================================================
+	 * Sub-toolbars, Search / Filter Inputs & Action Buttons
+	 * ========================================================================= */
+
+	:root:not([forced-colors-active]) .devtools-toolbar {
+		background-color: var(--webkit-bg-panel) !important;
+		border-color: var(--webkit-border) !important;
+	}
+
+	:root:not([forced-colors-active]) .devtools-input-toolbar,
+	:root:not([forced-colors-active]) #inspector-toolbar,
+	:root:not([forced-colors-active]) #ruleview-toolbar,
+	:root:not([forced-colors-active]) #computed-toolbar,
+	:root:not([forced-colors-active]) .webconsole-filterbar-primary,
+	:root:not([forced-colors-active]) .webconsole-filterbar-secondary {
+		background-color: var(--webkit-bg-panel) !important;
+		align-items: center !important;
+		gap: 2px !important;
+		padding-inline: 5px !important;
+	}
+
+	:root:not([forced-colors-active]) #ruleview-toolbar {
+		min-height: 29px !important;
+		height: auto !important;
+		padding-block: 3px !important;
+	}
+
+	/* Compact rounded WebKitGTK filter / search fields */
+	:root:not([forced-colors-active]) .devtools-searchbox {
+		background-color: var(--webkit-bg-input) !important;
+		border: 1px solid var(--webkit-border) !important;
+		border-radius: 4px !important;
+		height: 21px !important;
+		align-self: center !important;
+		margin-inline: 1px !important;
+		padding-inline-end: 3px !important;
+		transition: border-color 120ms ease;
+
+		&:focus-within {
+			border-color: var(--webkit-glyph-active) !important;
+			outline: none !important;
+		}
+
+		> .devtools-searchinput,
+		> .devtools-filterinput {
+			font-size: 11px !important;
+			color: var(--webkit-text) !important;
+			padding-inline-start: 20px !important;
+			background-position: 6px center !important;
+			background-size: 11px !important;
+		}
+	}
+
+	:root:not([forced-colors-active]) .devtools-input-toolbar > .devtools-searchbox:first-child {
+		margin-inline-start: 0 !important;
+	}
+
+	:root:not([forced-colors-active]) #ruleview-toolbar .devtools-searchbox {
+		height: 21px !important;
+	}
+
+	:root:not([forced-colors-active]) .webconsole-filterbar-primary .devtools-searchbox {
+		align-self: center !important;
+		height: 21px !important;
+	}
+
+	/* Toolbar icon buttons & text buttons (:hov, .cls, @, +, eyedropper, etc.) */
+	:root:not([forced-colors-active]) .devtools-button {
+		border-radius: 3px !important;
+		min-height: 21px !important;
+		padding: 1px 4px !important;
+		color: var(--webkit-text) !important;
+		transition: background 100ms ease, color 100ms ease;
+
+		&:empty {
+			min-width: 22px !important;
+			padding: 1px 2px !important;
+		}
+
+		&:not(:empty) {
+			background: transparent !important;
+			padding-inline: 6px !important;
+		}
+
+		&:not(.checked, [aria-pressed="true"]):hover {
+			background-color: light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.1)) !important;
+			color: var(--webkit-text-active) !important;
+		}
+
+		&:is(.checked, [aria-pressed="true"]) {
+			background-color: var(--webkit-accent-pill) !important;
+			color: #ffffff !important;
+
+			&::before {
+				color: #ffffff !important;
+				fill: #ffffff !important;
+			}
+		}
+
+		/* Standalone buttons (e.g. "Show 30 unused custom CSS properties") */
+		&.devtools-button-standalone {
+			min-height: 22px !important;
+			padding: 2px 10px !important;
+			border-radius: 4px !important;
+			border: 1px solid var(--webkit-border) !important;
+			background-color: var(--webkit-bg-button) !important;
+			color: var(--webkit-text) !important;
+			font-size: 11px !important;
+
+			&:hover {
+				background-color: var(--webkit-bg-button-hover) !important;
+				color: var(--webkit-text-active) !important;
+			}
+
+			&:active {
+				background-color: var(--webkit-bg-button-active) !important;
+			}
+		}
+	}
+
+	/* Console & Network filter toggle buttons (pill style, no bottom underline) */
+	:root:not([forced-colors-active]) .devtools-togglebutton {
+		border: 0 !important;
+		border-radius: 3px !important;
+		padding: 2px 7px !important;
+		min-height: 20px !important;
+		font-size: 11px !important;
+		line-height: 15px !important;
+		color: var(--webkit-text) !important;
+		background: transparent !important;
+
+		&:hover:not([aria-pressed="true"]) {
+			background-color: var(--webkit-accent-pill-hover) !important;
+			color: #ffffff !important;
+		}
+
+		&[aria-pressed="true"] {
+			background-color: var(--webkit-accent-pill) !important;
+			color: #ffffff !important;
+			border-block-end-color: transparent !important;
+		}
+	}
+
+	/* =========================================================================
+	 * Inspector: Breadcrumbs Bar
+	 * ========================================================================= */
+
+	:root:not([forced-colors-active]) #inspector-breadcrumbs-toolbar {
+		display: block !important;
+		background-color: var(--webkit-bg-panel) !important;
+		border-top: 1px solid var(--webkit-border) !important;
+		min-height: 25px !important;
+		height: 25px !important;
+		padding: 0 !important;
+	}
+
+	:root:not([forced-colors-active]) .breadcrumbs-widget-item {
+		font-size: 11px !important;
+		border-radius: 3px !important;
+		margin-block: 2px !important;
+
+		&:hover {
+			background-color: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.08)) !important;
+		}
+
+		&[aria-pressed="true"] {
+			background-color: var(--webkit-accent-pill) !important;
+			color: #ffffff !important;
+
+			.breadcrumbs-widget-item-tag,
+			.breadcrumbs-widget-item-id,
+			.breadcrumbs-widget-item-classes,
+			.breadcrumbs-widget-item-pseudo-classes {
+				color: #ffffff !important;
+			}
+		}
+	}
+
+	/* =========================================================================
+	 * Inspector: DOM Tree (Markup View)
+	 * ========================================================================= */
+
+	:root:not([forced-colors-active]) .tag-line {
+		line-height: 1.38em !important;
+		padding-block: 1px !important;
+	}
+
+	/* WebKitGTK DOM syntax colors */
+	:root:not([forced-colors-active]) .editor {
+		color: var(--webkit-text) !important;
+
+		.tag,
+		.open,
+		.close {
+			color: var(--webkit-syntax-tag) !important;
+		}
+
+		.attr-name {
+			color: var(--webkit-syntax-attr-name) !important;
+		}
+
+		.attr-value {
+			color: var(--webkit-syntax-string) !important;
+		}
+
+		.pseudo {
+			color: var(--webkit-syntax-pseudo) !important;
+		}
+
+		&.comment:not(.doctype) {
+			color: var(--webkit-syntax-comment) !important;
+		}
+
+		&.doctype {
+			color: var(--webkit-syntax-doctype) !important;
+			font-style: normal !important;
+		}
+	}
+
+	/* Unrendered elements (<script>, <link>, <noscript>, hidden nodes):
+	 * muted neutral gray like GNOME Web's deemphasize-unrendered */
+	:root:not([forced-colors-active]) .not-displayed {
+		color: var(--webkit-text-secondary) !important;
+		opacity: 0.82;
+	}
+
+	:root:not([forced-colors-active]) .not-displayed :is(.tag, .open, .close, .attr-name, .attr-value) {
+		color: var(--webkit-text-secondary) !important;
+	}
+
+	/* Selected DOM row: full-width vivid WebKit blue with crisp white text */
+	:root:not([forced-colors-active]) .tag-line[selected]:not(:has(.styleinspector-propertyeditor:focus)) {
+		.theme-selected {
+			background-color: var(--webkit-selection-bg) !important;
+		}
+
+		:is(.editor, .editor *, .not-displayed, .not-displayed *) {
+			color: #ffffff !important;
+			opacity: 1 !important;
+		}
+
+		.theme-twisty {
+			color: #ffffff !important;
+			fill: #ffffff !important;
+		}
+
+		.inspector-badge {
+			color: var(--webkit-text) !important;
+			background-color: light-dark(hsl(0 0% 96% / 0.92), hsl(0 0% 24% / 0.9)) !important;
+			outline-color: light-dark(rgb(0 0 0 / 0.2), rgb(255 255 255 / 0.22)) !important;
+		}
+	}
+
+	/* Compact WebKitGTK-style micro badges (event, flex, grid, scroll) */
+	:root:not([forced-colors-active]) .inspector-badge,
+	:root:not([forced-colors-active]) .editor.text .whitespace::before {
+		font-family: system-ui, -apple-system, sans-serif !important;
+		font-size: 9px !important;
+		font-weight: 500 !important;
+		line-height: 11px !important;
+		height: 13px !important;
+		border-radius: 3px !important;
+		padding: 0 4px !important;
+		box-shadow: 0 0 1px rgb(0 0 0 / 0.45) !important;
+	}
+
+	/* =========================================================================
+	 * Inspector: Rules View (Styles Panel)
+	 * ========================================================================= */
+
+	:root:not([forced-colors-active]) #ruleview-container {
+		background-color: var(--webkit-bg-content) !important;
+	}
+
+	:root:not([forced-colors-active]) .ruleview-rule {
+		border-bottom: 1px solid var(--webkit-border-secondary) !important;
+		padding: 4px 6px !important;
+		background-color: var(--webkit-bg-content) !important;
+	}
+
+	/* Uneditable / User Agent rules (matches WebKit .spreadsheet-css-declaration.locked) */
+	:root:not([forced-colors-active]) .ruleview-rule:is(.unmatched, [unmatched="true"], [uneditable="true"]) {
+		background-color: var(--webkit-bg-intermediate) !important;
+	}
+
+	/* Matched selectors & punctuation */
+	:root:not([forced-colors-active]) .ruleview-selectors-container {
+		color: var(--webkit-text) !important;
+	}
+
+	:root:not([forced-colors-active]) .ruleview-selector.matched {
+		color: var(--webkit-text-active) !important;
+	}
+
+	:root:not([forced-colors-active]) .ruleview-ruleopen,
+	:root:not([forced-colors-active]) .ruleview-ruleclose {
+		color: var(--webkit-text-tertiary) !important;
+	}
+
+	/* Source file links: muted gray sans-serif like WebKitGTK */
+	:root:not([forced-colors-active]) .ruleview-rule-source-label {
+		font-family: system-ui, sans-serif !important;
+		font-size: 11px !important;
+		color: var(--webkit-text-secondary) !important;
+
+		&:is(a),
+		&:is(a):visited {
+			color: var(--webkit-text-secondary) !important;
+		}
+
+		&:is(a):hover {
+			color: var(--webkit-text) !important;
+		}
+	}
+
+	/* Property names = WebKit lilac/magenta; property values = crisp primary text */
+	:root:not([forced-colors-active]) .ruleview-propertyname {
+		color: var(--webkit-syntax-tag) !important;
+	}
+
+	:root:not([forced-colors-active]) .ruleview-propertyvalue,
+	:root:not([forced-colors-active]) .ruleview-propertyvaluecontainer {
+		color: var(--webkit-text) !important;
+	}
+
+	:root:not([forced-colors-active]) .ruleview-property:is(.inactive-css, .ruleview-overridden, .ruleview-invalid) :is(.ruleview-propertyname, .ruleview-propertyvalue) {
+		color: var(--webkit-text-secondary) !important;
+	}
+
+	:root:not([forced-colors-active]) .inspector-variable {
+		color: var(--webkit-text) !important;
+	}
+
+	:root:not([forced-colors-active]) .ruleview-propertycontainer:hover {
+		background-color: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.04)) !important;
+	}
+
+	/* Inherited / section headers */
+	:root:not([forced-colors-active]) .ruleview-header {
+		background-color: var(--webkit-bg-panel) !important;
+		border-bottom: 1px solid var(--webkit-border) !important;
+		color: var(--webkit-text-secondary) !important;
+		font-size: 11px !important;
+		padding: 3px 6px !important;
+	}
+
+	/* Square color swatches (matching WebKitGTK's crisp square swatches) */
+	:root:not([forced-colors-active]) .inspector-swatch.inspector-colorswatch,
+	:root:not([forced-colors-active]) .inspector-colorswatch::before,
+	:root:not([forced-colors-active]) .devtools-autocomplete-listbox .autocomplete-swatch {
+		border-radius: 2px !important;
+		box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / 0.25), rgb(255 255 255 / 0.28)) !important;
+	}
+
+	/* Pseudo-class & class toggle reveal panels */
+	:root:not([forced-colors-active]) .ruleview-reveal-panel {
+		background-color: var(--webkit-bg-panel) !important;
+		border-bottom: 1px solid var(--webkit-border) !important;
+		padding: 4px 6px !important;
+	}
+
+	/* =========================================================================
+	 * Inspector: Accordion Headers, Computed View & Box Model
+	 * ========================================================================= */
+
+	:root:not([forced-colors-active]) .accordion-header {
+		min-height: 23px !important;
+		padding: 2px 6px !important;
+		background-color: var(--webkit-bg-panel) !important;
+		border-bottom: 1px solid var(--webkit-border) !important;
+
+		.accordion-header-label {
+			font-size: 11px !important;
+			font-weight: 600 !important;
+			color: var(--webkit-text) !important;
+		}
+	}
+
+	:root:not([forced-colors-active]) .computed-property-name {
+		color: var(--webkit-syntax-tag) !important;
+	}
+
+	:root:not([forced-colors-active]) .computed-property-value {
+		color: var(--webkit-text) !important;
+	}
+
+	/* Box Model crisp dashed borders & readable labels */
+	:root:not([forced-colors-active]) .boxmodel-margins {
+		outline: 1px dashed var(--margin-box-border-color) !important;
+	}
+
+	:root:not([forced-colors-active]) .boxmodel-borders {
+		outline: 1px solid var(--margin-box-border-color) !important;
+	}
+
+	:root:not([forced-colors-active]) .boxmodel-paddings {
+		outline: 1px dashed var(--margin-box-border-color) !important;
+	}
+
+	:root:not([forced-colors-active]) .boxmodel-contents {
+		outline: 1px solid var(--content-box-border-color) !important;
+	}
+
+	:root:not([forced-colors-active]) .boxmodel-margin,
+	:root:not([forced-colors-active]) .boxmodel-border,
+	:root:not([forced-colors-active]) .boxmodel-padding,
+	:root:not([forced-colors-active]) .boxmodel-size {
+		color: light-dark(#1a1a1a, #121212) !important;
+		font-weight: 500 !important;
+	}
+
+	/* =========================================================================
+	 * Console, Debugger & CodeMirror Editors (WebKitGTK syntax + surfaces)
+	 * ========================================================================= */
+
+	:root:not([forced-colors-active]) .webconsole-filteringbar-wrapper .devtools-toolbar {
+		background-color: var(--webkit-bg-panel) !important;
+	}
+
+	:root:not([forced-colors-active]) .jsterm-input-container {
+		background-color: var(--webkit-bg-content) !important;
+		border-top-color: var(--webkit-border) !important;
+	}
+
+	:root:not([forced-colors-active]) :is(.cm-s-mozilla, .cm-editor) {
+		background-color: var(--webkit-bg-content) !important;
+		color: var(--webkit-text) !important;
+	}
+
+	:root:not([forced-colors-active]) :is(.cm-s-mozilla .cm-tag, .cm-s-mozilla .cm-bracket, .cm-s-mozilla .cm-keyword, .cm-s-mozilla .cm-atom, .cm-s-mozilla .cm-builtin, :is(.cm-editor, .cm-highlighted) :is(.tok-keyword, .tok-typeName, .tok-atom, .tok-bool)) {
+		color: var(--webkit-syntax-keyword) !important;
+	}
+
+	:root:not([forced-colors-active]) :is(.cm-s-mozilla .cm-attribute, .cm-editor .tok-propertyName:has(+ .tok-operator)) {
+		color: var(--webkit-syntax-attr-name) !important;
+	}
+
+	:root:not([forced-colors-active]) :is(.cm-s-mozilla .cm-string, .cm-s-mozilla .cm-string-2, :is(.cm-editor, .cm-highlighted) :is(.tok-string, .tok-string2)) {
+		color: var(--webkit-syntax-string) !important;
+	}
+
+	:root:not([forced-colors-active]) :is(.cm-s-mozilla .cm-number, :is(.cm-editor, .cm-highlighted) .tok-number) {
+		color: var(--webkit-syntax-number) !important;
+	}
+
+	:root:not([forced-colors-active]) :is(.cm-s-mozilla .cm-comment, :is(.cm-editor, .cm-highlighted) .tok-comment) {
+		color: var(--webkit-syntax-comment) !important;
+	}
+
+	:root:not([forced-colors-active]) :is(.cm-s-mozilla .cm-property, :is(.cm-editor, .cm-highlighted) .tok-propertyName) {
+		color: var(--webkit-syntax-tag) !important;
+	}
+
+	:root:not([forced-colors-active]) :is(.cm-s-mozilla .CodeMirror-gutters, .cm-editor .cm-gutters) {
+		background-color: var(--webkit-bg-panel) !important;
+		border-inline-end: 1px solid var(--webkit-border-secondary) !important;
+	}
+
+	/* =========================================================================
+	 * Tooltips & Autocomplete Popups
+	 * ========================================================================= */
+
+	:root:not([forced-colors-active]) .tooltip-panel,
+	:root:not([forced-colors-active]) .devtools-autocomplete-popup {
+		border-radius: 6px !important;
+		border: 1px solid var(--webkit-border) !important;
+		box-shadow: 0 2px 10px rgb(0 0 0 / 0.28) !important;
+	}
+}
