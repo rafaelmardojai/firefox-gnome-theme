@@ -173,8 +173,13 @@
 	&[privatebrowsingmode="temporary"] {
 		/* Headerbar */
 		--gnome-headerbar-background: #f1eafa !important;
+		/* Sidebar, tinted like the headerbar */
+		--gnome-sidebar-background: #ebe4f5;
+		--gnome-secondary-sidebar-background: #f3eefa;
 		&:-moz-window-inactive {
 			--gnome-headerbar-background: #f3eef9 !important;
+			--gnome-sidebar-background: #f2edf8;
+			--gnome-secondary-sidebar-background: #f7f3fb;
 		}
 	}
 }

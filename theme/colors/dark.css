@@ -66,8 +66,13 @@
 		&[privatebrowsingmode="temporary"] {
 			/* Headerbar */
 			--gnome-headerbar-background: #2e2540 !important;
+			/* Sidebar, tinted like the headerbar */
+			--gnome-sidebar-background: #2e2540;
+			--gnome-secondary-sidebar-background: #282036;
 			&:-moz-window-inactive {
 				--gnome-headerbar-background: #241d34 !important;
+				--gnome-sidebar-background: #282036;
+				--gnome-secondary-sidebar-background: #251e33;
 			}
 		}
 	}
