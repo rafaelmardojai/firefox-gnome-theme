@@ -84,9 +84,57 @@ panel:not([remote]) {
 }
 
 /* The popup takes the page's colour scheme, so the list keeps FieldText
- * while the panel is painted with the menu surface. */
+ * while the panel is painted with the menu surface. Firefox 159+ also renders
+ * autocomplete rows via <autocomplete-row-item> with Nova pill radii and
+ * double padding; restyle it to match Adwaita popovers. */
+#PopupAutoComplete {
+	--panel-padding: var(--gnome-menu-padding) 0 !important;
+	--button-text-color: var(--gnome-menu-color) !important;
+	--button-text-color-hover: var(--gnome-menu-color) !important;
+	--button-text-color-active: var(--gnome-menu-color) !important;
+	--button-icon-fill: currentColor !important;
+	--text-color-deemphasized: color-mix(in srgb, var(--gnome-menu-color) 62%, transparent) !important;
+}
+
 #PopupAutoComplete .autocomplete-richlistbox {
 	color: inherit !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	scrollbar-gutter: auto !important;
+
+	&:not([pointerselected]) > richlistitem.autocomplete-row-item[selected] > autocomplete-row-item:not([subfocused]) {
+		background-color: var(--gnome-selected-color) !important;
+		border-color: transparent !important;
+		outline: 2px solid var(--gnome-focus-border-color) !important;
+		outline-offset: -2px !important;
+	}
+}
+
+#PopupAutoComplete > .autocomplete-richlistbox > richlistitem.autocomplete-row-item {
+	padding-inline: var(--gnome-menu-padding) !important;
+	margin-block-end: 0 !important;
+
+	&[footer]:not(:first-child) {
+		border-block-start: 1px solid var(--gnome-menu-separator-color) !important;
+		margin-block-start: var(--gnome-menu-padding) !important;
+		padding-block-start: var(--gnome-menu-padding) !important;
+	}
+
+	> autocomplete-row-item {
+		border: 0 !important;
+		border-radius: var(--gnome-menu-item-radius) !important;
+		--row-item-border-radius: var(--gnome-menu-item-radius) !important;
+		--row-item-padding: 6px var(--gnome-menu-item-inline-padding) !important;
+		--row-item-column-gap: 8px !important;
+		--button-background-color-ghost-hover: var(--gnome-hover-color) !important;
+		--button-background-color-ghost-active: var(--gnome-active-color) !important;
+	}
+}
+
+#PopupAutoComplete > .autocomplete-richlistbox > .autocomplete-richlistitem:not([type="loginsFooter"]) {
+	border-radius: var(--gnome-menu-item-radius) !important;
+	margin-inline: var(--gnome-menu-padding) !important;
+	padding: var(--gnome-menu-item-padding) !important;
 }
 
 /* Menus */
@@ -213,7 +261,7 @@ menu, menuitem {
 	}
 }
 
-menupopup:where(:not(.in-menulist)) > :is(menu, menuitem, menucaption) {
+menupopup:where(:not(.in-menulist)) > :is(menu, menuitem, menucaption, menugroup) {
 	margin-inline: var(--gnome-menu-padding) !important;
 }
 
