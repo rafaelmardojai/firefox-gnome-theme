@@ -3,10 +3,9 @@
 @namespace xul "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
 
 :root {
-	/* Result list metrics (Firefox 156 token names) */
-	--urlbarView-row-padding-inline: var(--gnome-menu-item-inline-padding, 12px) !important;
-	--urlbarView-row-gutter: 2px !important;
-	--urlbarView-results-padding: 0px !important;
+	/* Result list metrics (Firefox 162 token names) */
+	--urlbarview-row-padding-inline: var(--gnome-menu-item-inline-padding, 12px) !important;
+	--urlbarview-row-gutter: 2px !important;
 	--urlbarview-row-padding-block: 4px !important;
 	--urlbarview-row-min-height: var(--gnome-button-size) !important;
 	--urlbarview-border-radius: var(--gnome-button-radius) !important;
@@ -54,6 +53,7 @@ toolbarspring {
 	
 	.urlbar-input-container {
 		padding: 0 !important;
+		padding-inline-end: 3px !important;
 		/* 157 draws its own focus ring here while the view is open, on top of
 		 * the one we put on #urlbar */
 		outline: 0 !important;

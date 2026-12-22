@@ -105,6 +105,19 @@ link[href="chrome://browser/content/sidebar/sidebar-main.css"] + .wrapper {
 	padding: var(--gnome-toolbar-padding) !important;
 }
 
+/* The HTML panels (history, synced tabs) build their own search row with
+ * rem-based insets, so the entry sat 9px further in and 6px higher than in
+ * the bookmarks panel. Put them on the same toolbar padding. */
+@-moz-document url-prefix("chrome://browser/content/sidebar/") {
+	.options-container {
+		padding: var(--gnome-toolbar-padding) !important;
+		margin-block-end: 0 !important;
+	}
+	.sidebar-panel-scrollable-content {
+		padding-inline: var(--gnome-toolbar-padding) !important;
+	}
+}
+
 /* Separator
  * Painted as an opaque 1px background rather than a translucent border: the
  * two splitters sit on different surfaces, so a translucent line came out
@@ -158,16 +171,20 @@ link[href="chrome://browser/content/sidebar/sidebar-main.css"] + .wrapper {
 		padding: 0 !important;
 	}
 }
+/* Panel title row: a headerbar, 6px around a regular button (46px tall),
+ * with the close button flush with the edge like in GNOME headerbars. */
 #sidebar-panel-header {
 	padding-block: 0 !important;
-	padding-inline: var(--gnome-content-padding) !important;
+	padding-inline: var(--gnome-toolbar-padding) !important;
 }
 .sidebar-panel-heading {
 	margin: 0 !important;
-	padding-block: var(--gnome-content-padding) !important;
+	padding-block: var(--gnome-toolbar-padding) !important;
+	font-size: 1em !important;
 
 	> h4 {
 		margin: 0 !important;
+		padding-inline-start: calc(var(--gnome-content-padding) - var(--gnome-toolbar-padding)) !important;
 	}
 }
 sidebar-panel-header {
@@ -274,6 +291,27 @@ moz-button.menu-button {
 	--card-border: none !important;
 	--card-box-shadow: none !important;
 	--card-header-background-color: transparent !important;
+}
+
+/* Promos in the panels (e.g. "import your history") use Firefox's violet
+ * "vibrant" style. Show them as a plain card like the rest of the panel. */
+moz-promo {
+	--promo-background-color-vibrant: var(--gnome-card-background) !important;
+	--promo-border-color-vibrant: transparent !important;
+	--promo-message-text-color-vibrant: var(--gnome-window-color) !important;
+	--promo-border-radius: var(--gnome-card-radius) !important;
+}
+
+/* The empty state ("your browsing trail starts here") is the only card with
+ * an outline, 24% white in dark mode. Match the borderless cards around it. */
+@-moz-document url-prefix("chrome://browser/content/sidebar/") {
+	/* ::part() does not match from here; the user sheet reaches the shadow
+	 * tree itself, so address the element directly. */
+	card-container > [slot="main"][part~="container"] {
+		background-color: var(--gnome-card-background) !important;
+		border: 0 !important;
+		border-radius: var(--gnome-card-radius) !important;
+	}
 }
 
 /* Every row in those panels is an anchor, and global.css paints anchors in the

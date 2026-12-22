@@ -267,18 +267,21 @@
 }
 
 /* Trust panel */
-#trustpanel-popup {
-	--trustpanel-highlight-bg: color-mix(in srgb, var(--gnome-accent-bg) 16%, transparent) !important;
-	--trustpanel-card-border-color: var(--gnome-border-color) !important;
-	--trustpanel-card-divider-color: var(--gnome-border-color) !important;
-}
-
 #trustpanel-popup-connection {
 	gap: 6px !important;
 }
 
-#trustpanel-graphic-section {
+/* 162 picks the card background on the popup from the protection state;
+ * secure pages get the highlight token, a violet wash. The warning state
+ * keeps its red. */
+#trustpanel-popup {
 	--trustpanel-graphic-bg: var(--gnome-card-background) !important;
+	--trustpanel-highlight-bg: var(--gnome-card-background) !important;
+	/* The card is the only one with an outline; the others are flat */
+	--trustpanel-card-border-color: transparent !important;
+	--trustpanel-card-divider-color: var(--gnome-menu-separator-color) !important;
+}
+#trustpanel-graphic-section {
 	border-radius: var(--gnome-card-radius) !important;
 	margin: var(--gnome-menu-padding) !important;
 	margin-bottom: calc(var(--gnome-menu-padding) * 2) !important;
@@ -340,11 +343,6 @@
 }
 #permission-popup-storage-access-permission-list-header {
 	padding: 6px !important;
-}
-
-/* Feature recommendation notification, fix width */
-#contextual-feature-recommendation-notification {
-    width: auto !important;
 }
 
 /* Extensions sometimes assume a white background */

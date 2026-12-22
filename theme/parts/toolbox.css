@@ -176,7 +176,6 @@ findbar:-moz-window-inactive description,
 #PersonalToolbar {
 	padding: var(--gnome-toolbar-padding) !important;
 	padding-top: 0 !important;
-	--bookmarks-toolbar-overlapping-browser-height: auto;
 }
 #PlacesToolbar toolbarseparator {
 	border-top: 0 !important;
