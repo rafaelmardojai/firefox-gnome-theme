@@ -2,7 +2,8 @@
 
 @-moz-document url-prefix("about:preferences"),
                url-prefix("about:settings"),
-               url-prefix("chrome://browser/content/preferences/") {
+               url-prefix("chrome://browser/content/preferences/"),
+               url("chrome://browser/content/search/addEngine.xhtml") {
 	@media not (forced-colors) {
 		:root {
 			/* Surface & text tokens aligned with GNOME Adwaita */
@@ -48,10 +49,12 @@
 			--button-background-color: var(--gnome-button-background) !important;
 			--button-background-color-hover: var(--gnome-button-hover-background) !important;
 			--button-background-color-active: var(--gnome-button-active-background) !important;
+			--button-background-color-disabled: var(--gnome-button-background) !important;
 			--button-background-color-selected: var(--gnome-button-checked-background) !important;
 			--button-text-color: var(--gnome-window-color) !important;
 			--button-text-color-hover: var(--gnome-window-color) !important;
 			--button-text-color-active: var(--gnome-window-color) !important;
+			--button-text-color-disabled: var(--gnome-window-color) !important;
 			--button-text-color-selected: var(--gnome-window-color) !important;
 
 			/* Ghost & menu buttons */
@@ -75,9 +78,15 @@
 			--button-background-color-primary: var(--gnome-button-suggested-background) !important;
 			--button-background-color-primary-hover: color-mix(in srgb, var(--gnome-button-suggested-background), white 10%) !important;
 			--button-background-color-primary-active: color-mix(in srgb, var(--gnome-button-suggested-background), black 20%) !important;
+			--button-background-color-primary-disabled: var(--gnome-button-suggested-background) !important;
+			--button-border-color-primary: transparent !important;
+			--button-border-color-primary-hover: transparent !important;
+			--button-border-color-primary-active: transparent !important;
+			--button-border-color-primary-disabled: transparent !important;
 			--button-text-color-primary: white !important;
 			--button-text-color-primary-hover: white !important;
 			--button-text-color-primary-active: white !important;
+			--button-text-color-primary-disabled: white !important;
 
 			/* Destructive buttons */
 			--button-background-color-destructive: var(--gnome-button-destructive-background) !important;
@@ -105,6 +114,26 @@
 			--input-search-border-radius: var(--gnome-entry-radius) !important;
 			--input-min-height: var(--gnome-entry-height) !important;
 			--input-text-color: var(--gnome-entry-color) !important;
+
+			/* Popover menus / panel-list (e.g. moz-select dropdowns) */
+			--panel-background-color: var(--gnome-menu-background) !important;
+			--panel-text-color: var(--gnome-menu-color) !important;
+			--panel-border-color: transparent !important;
+			--panel-border-radius: var(--gnome-popover-radius) !important;
+			--panel-box-shadow: var(--gnome-menu-shadow) !important;
+			--panel-padding-block: var(--gnome-menu-padding) !important;
+			--panel-separator-color: var(--gnome-menu-separator-color) !important;
+			--panel-separator-padding: var(--gnome-menu-padding) 0 !important;
+			--panel-list-background-color: var(--gnome-menu-background) !important;
+			--panel-list-text-color: var(--gnome-menu-color) !important;
+			--panel-list-border-color: transparent !important;
+			--panel-list-border-radius: var(--gnome-popover-radius) !important;
+			--panel-list-box-shadow: var(--gnome-menu-shadow) !important;
+			--panel-list-padding-block: var(--gnome-menu-padding) !important;
+			--panel-menuitem-border-radius: var(--gnome-menu-radius) !important;
+			--panel-menuitem-margin: 0 var(--gnome-menu-padding) !important;
+			--panel-menuitem-padding: 6px 12px !important;
+			--panel-menuitem-padding-inline: 12px !important;
 
 			/* Subdialogs */
 			--dialog-background-color: var(--gnome-menu-background) !important;
@@ -565,6 +594,27 @@
 			--select-icon-fill: var(--gnome-window-color) !important;
 		}
 
+		select:not([size], [multiple]) > option {
+			background-color: var(--gnome-menu-background) !important;
+			color: var(--gnome-menu-color) !important;
+		}
+
+		panel-list:not([inxulpanel]),
+		link[href="chrome://global/content/elements/moz-select.css"] ~ panel-list {
+			background-color: var(--gnome-menu-background) !important;
+			color: var(--gnome-menu-color) !important;
+			border: 0 !important;
+			border-radius: var(--gnome-popover-radius) !important;
+			box-shadow: var(--gnome-menu-shadow) !important;
+			padding-block: var(--gnome-menu-padding) !important;
+			--panel-list-background-color: var(--gnome-menu-background) !important;
+			--panel-list-text-color: var(--gnome-menu-color) !important;
+			--panel-list-border-color: transparent !important;
+			--panel-list-border-radius: var(--gnome-popover-radius) !important;
+			--panel-list-box-shadow: var(--gnome-menu-shadow) !important;
+			--panel-list-padding-block: var(--gnome-menu-padding) !important;
+		}
+
 		/* Text & search entries (Adwaita filled entry) */
 		link[href="chrome://global/content/elements/moz-input-common.css"] ~ #input:is([type="search"], [type="text"], [type="password"], [type="url"], [type="email"], [type="number"], [type="tel"]),
 		link[href="chrome://global/content/elements/moz-input-common.css"] ~ * #input:is([type="search"], [type="text"], [type="password"], [type="url"], [type="email"], [type="number"], [type="tel"]),
@@ -682,7 +732,8 @@
 
 /* Subdialog inner documents (chrome://browser/content/preferences/dialogs/*.xhtml) */
 @-moz-document url-prefix("chrome://browser/content/preferences/dialogs/"),
-               url("chrome://browser/content/preferences/fxaPairDevice.xhtml") {
+               url("chrome://browser/content/preferences/fxaPairDevice.xhtml"),
+               url("chrome://browser/content/search/addEngine.xhtml") {
 	@media not (forced-colors) {
 		window,
 		dialog {
