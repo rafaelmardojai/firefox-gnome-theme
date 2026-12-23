@@ -19,12 +19,19 @@
 	--toolbox-text-color: var(--gnome-window-color) !important;
 	--toolbox-text-color-inactive: var(--gnome-window-color) !important;
 
-	/* Adwaita colours links with the accent; Firefox falls back to the
-	 * LinkText/VisitedText system colours in some contexts. */
+	/* Adwaita colours links and accents; Firefox Nova (158+) otherwise paints
+	 * chrome primary buttons, focus rings, and links purple/violet. */
+	--color-accent-primary: var(--gnome-accent-bg) !important;
+	--color-accent-primary-hover: color-mix(in srgb, var(--gnome-accent-bg), white 10%) !important;
+	--color-accent-primary-active: color-mix(in srgb, var(--gnome-accent-bg), black 20%) !important;
+	--color-accent-primary-selected: var(--color-accent-primary-active) !important;
+	--focus-outline-color: var(--gnome-focus-border-color) !important;
 	--link-color: var(--gnome-accent) !important;
 	--link-color-hover: var(--gnome-accent) !important;
 	--link-color-active: var(--gnome-accent) !important;
 	--link-color-visited: var(--gnome-accent) !important;
+	--toolbarbutton-background-color-hover: var(--gnome-hover-color) !important;
+	--toolbarbutton-background-color-active: var(--gnome-active-color) !important;
 }
 
 /* Toolbox colors */
@@ -132,31 +139,36 @@ findbar:-moz-window-inactive description,
 		}
 	}
 }
-link[href="chrome://global/content/elements/moz-message-bar.css"] ~ .container {
-	background: none !important;
-	border-radius: 0 !important;
-	box-shadow: none !important;
-	gap: var(--gnome-toolbar-spacing) !important;	
-	padding: var(--gnome-toolbar-padding) !important;	
-	
-	.close {
-		margin: 0 !important;
-	}
+/* Limit the flat chrome notification bar override to top-of-content bars in
+ * browser.xhtml so standalone moz-message-bar cards (e.g. Passwords sidebar)
+ * keep their own spacing, icon tint, and layout. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+	link[href="chrome://global/content/elements/moz-message-bar.css"] ~ .container {
+		background: none !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+		gap: var(--gnome-toolbar-spacing) !important;	
+		padding: var(--gnome-toolbar-padding) !important;	
+		
+		.close {
+			margin: 0 !important;
+		}
 
-	.icon {
-		color: var(--gnome-window-color);
-		height: 16px !important;
-		width: 16px !important;
-		margin: 8px 0 !important;
-	}
-	
-	.text-container {
-		flex: auto;
-		padding-block: 0 !important;
-	}
+		.icon {
+			color: var(--gnome-window-color);
+			height: 16px !important;
+			width: 16px !important;
+			margin: 8px 0 !important;
+		}
+		
+		.text-container {
+			flex: auto;
+			padding-block: 0 !important;
+		}
 
-	.text-content {
-		font-weight: bold !important;
+		.text-content {
+			font-weight: bold !important;
+		}
 	}
 }
 

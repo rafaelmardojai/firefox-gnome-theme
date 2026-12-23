@@ -1,0 +1,744 @@
+/* about:preferences */
+
+@-moz-document url-prefix("about:preferences"),
+               url-prefix("about:settings"),
+               url-prefix("chrome://browser/content/preferences/"),
+               url("chrome://browser/content/search/addEngine.xhtml") {
+	@media not (forced-colors) {
+		:root {
+			/* Surface & text tokens aligned with GNOME Adwaita */
+			--background-color-canvas: var(--gnome-window-background) !important;
+			--background-color-box: var(--gnome-card-background) !important;
+			--background-color-box-info: var(--gnome-card-background) !important;
+			--text-color: var(--gnome-window-color) !important;
+			--text-color-deemphasized: color-mix(in srgb, var(--gnome-window-color) 62%, transparent) !important;
+			--text-color-error: var(--gnome-error) !important;
+			--icon-color: var(--gnome-window-color) !important;
+			--icon-color-information: var(--gnome-accent) !important;
+			--icon-color-success: var(--gnome-success) !important;
+			--icon-color-warning: var(--gnome-warning) !important;
+			--icon-color-critical: var(--gnome-error) !important;
+
+			/* Borders & radii */
+			--border-color: var(--gnome-border-color) !important;
+			--border-color-deemphasized: var(--gnome-border-color) !important;
+			--border-color-interactive: var(--gnome-border-color) !important;
+			--border-color-interactive-hover: color-mix(in srgb, currentColor 25%, transparent) !important;
+			--border-color-interactive-active: color-mix(in srgb, currentColor 35%, transparent) !important;
+			--border-color-selected: var(--gnome-accent-bg) !important;
+			--border-radius-small: 6px !important;
+			--border-radius-medium: var(--gnome-button-radius) !important;
+			--border-radius-large: var(--gnome-card-radius) !important;
+
+			/* Typography */
+			--font-weight-heading: 700 !important;
+			--font-size-heading-xlarge: 1.467rem !important;
+			--font-size-heading-large: 1.067rem !important;
+			--font-size-heading-medium: 1rem !important;
+
+			/* Buttons (Adwaita flat filled pills -> rounded rectangles) */
+			--button-border-radius: var(--gnome-button-radius) !important;
+			--button-min-height: var(--gnome-button-size) !important;
+			--button-size-icon: var(--gnome-button-size) !important;
+			--button-font-weight: 600 !important;
+			--button-border-color: transparent !important;
+			--button-border-color-hover: transparent !important;
+			--button-border-color-active: transparent !important;
+			--button-border-color-disabled: transparent !important;
+			--button-border-color-selected: transparent !important;
+			--button-background-color: var(--gnome-button-background) !important;
+			--button-background-color-hover: var(--gnome-button-hover-background) !important;
+			--button-background-color-active: var(--gnome-button-active-background) !important;
+			--button-background-color-disabled: var(--gnome-button-background) !important;
+			--button-background-color-selected: var(--gnome-button-checked-background) !important;
+			--button-text-color: var(--gnome-window-color) !important;
+			--button-text-color-hover: var(--gnome-window-color) !important;
+			--button-text-color-active: var(--gnome-window-color) !important;
+			--button-text-color-disabled: var(--gnome-window-color) !important;
+			--button-text-color-selected: var(--gnome-window-color) !important;
+
+			/* Ghost & menu buttons */
+			--button-background-color-ghost: transparent !important;
+			--button-background-color-ghost-hover: var(--gnome-hover-color) !important;
+			--button-background-color-ghost-active: var(--gnome-active-color) !important;
+			--button-background-color-ghost-selected: var(--gnome-selected-color) !important;
+			--button-text-color-ghost: var(--gnome-window-color) !important;
+			--button-background-color-menu: transparent !important;
+			--button-background-color-menu-hover: var(--gnome-hover-color) !important;
+			--button-background-color-menu-active: var(--gnome-active-color) !important;
+			--button-background-color-menu-selected: var(--gnome-selected-color) !important;
+			--button-text-color-menu: var(--gnome-window-color) !important;
+
+			/* Muted buttons */
+			--button-background-color-muted: var(--gnome-button-background) !important;
+			--button-background-color-muted-hover: var(--gnome-button-hover-background) !important;
+			--button-background-color-muted-active: var(--gnome-button-active-background) !important;
+
+			/* Primary (suggested-action) buttons */
+			--button-background-color-primary: var(--gnome-button-suggested-background) !important;
+			--button-background-color-primary-hover: color-mix(in srgb, var(--gnome-button-suggested-background), white 10%) !important;
+			--button-background-color-primary-active: color-mix(in srgb, var(--gnome-button-suggested-background), black 20%) !important;
+			--button-background-color-primary-disabled: var(--gnome-button-suggested-background) !important;
+			--button-border-color-primary: transparent !important;
+			--button-border-color-primary-hover: transparent !important;
+			--button-border-color-primary-active: transparent !important;
+			--button-border-color-primary-disabled: transparent !important;
+			--button-text-color-primary: white !important;
+			--button-text-color-primary-hover: white !important;
+			--button-text-color-primary-active: white !important;
+			--button-text-color-primary-disabled: white !important;
+
+			/* Destructive buttons */
+			--button-background-color-destructive: var(--gnome-button-destructive-background) !important;
+			--button-background-color-destructive-hover: var(--gnome-button-destructive-hover-background) !important;
+			--button-background-color-destructive-active: var(--gnome-button-destructive-active-background) !important;
+			--button-text-color-destructive: var(--gnome-destructive) !important;
+			--button-text-color-destructive-hover: var(--gnome-destructive) !important;
+			--button-text-color-destructive-active: var(--gnome-destructive) !important;
+
+			/* Cards */
+			--card-background-color: var(--gnome-card-background) !important;
+			--card-border: 0 !important;
+			--card-border-color: transparent !important;
+			--card-border-radius: var(--gnome-card-radius) !important;
+			--card-box-shadow: var(--gnome-card-shadow) !important;
+			--card-padding: 16px !important;
+			--card-padding-inline: 16px !important;
+			--card-padding-block: 16px !important;
+
+			/* Inputs */
+			--input-background-color: var(--gnome-entry-background) !important;
+			--input-border: 0 !important;
+			--input-border-color: transparent !important;
+			--input-border-radius: var(--gnome-entry-radius) !important;
+			--input-search-border-radius: var(--gnome-entry-radius) !important;
+			--input-min-height: var(--gnome-entry-height) !important;
+			--input-text-color: var(--gnome-entry-color) !important;
+
+			/* Popover menus / panel-list (e.g. moz-select dropdowns) */
+			--panel-background-color: var(--gnome-menu-background) !important;
+			--panel-text-color: var(--gnome-menu-color) !important;
+			--panel-border-color: transparent !important;
+			--panel-border-radius: var(--gnome-popover-radius) !important;
+			--panel-box-shadow: var(--gnome-menu-shadow) !important;
+			--panel-padding-block: var(--gnome-menu-padding) !important;
+			--panel-separator-color: var(--gnome-menu-separator-color) !important;
+			--panel-separator-padding: var(--gnome-menu-padding) 0 !important;
+			--panel-list-background-color: var(--gnome-menu-background) !important;
+			--panel-list-text-color: var(--gnome-menu-color) !important;
+			--panel-list-border-color: transparent !important;
+			--panel-list-border-radius: var(--gnome-popover-radius) !important;
+			--panel-list-box-shadow: var(--gnome-menu-shadow) !important;
+			--panel-list-padding-block: var(--gnome-menu-padding) !important;
+			--panel-menuitem-border-radius: var(--gnome-menu-radius) !important;
+			--panel-menuitem-margin: 0 var(--gnome-menu-padding) !important;
+			--panel-menuitem-padding: 6px 12px !important;
+			--panel-menuitem-padding-inline: 12px !important;
+
+			/* Subdialogs */
+			--dialog-background-color: var(--gnome-menu-background) !important;
+			--dialog-border-color: transparent !important;
+			--dialog-border-radius: var(--gnome-dialog-radius) !important;
+			--dialog-box-shadow: var(--gnome-menu-shadow) !important;
+
+			/* Semantic alert surfaces */
+			--background-color-information: color-mix(in srgb, var(--gnome-accent-bg) 14%, var(--gnome-card-background)) !important;
+			--background-color-success: color-mix(in srgb, var(--gnome-success-bg) 14%, var(--gnome-card-background)) !important;
+			--background-color-warning: color-mix(in srgb, var(--gnome-warning-bg) 16%, var(--gnome-card-background)) !important;
+			--background-color-critical: color-mix(in srgb, var(--gnome-error-bg) 14%, var(--gnome-card-background)) !important;
+
+			/* Internal helpers for boxed-list elevation inheritance across shadow DOM */
+			--gnome-group-background: var(--gnome-card-background);
+			--gnome-group-shadow: var(--gnome-card-shadow);
+			--gnome-group-outline: 0;
+			--gnome-box-background: var(--gnome-card-background);
+			--gnome-box-shadow: var(--gnome-card-shadow);
+			--gnome-box-border-width: 0px;
+
+			background-color: var(--gnome-window-background) !important;
+			color: var(--gnome-window-color) !important;
+		}
+
+		/* Text selection */
+		::selection,
+		input::selection,
+		textarea::selection {
+			background-color: var(--gnome-selection-bg) !important;
+			color: inherit !important;
+		}
+
+		/* =====================================================================
+		 * Navigation Sidebar (AdwNavigationSplitView sidebar pane)
+		 * ===================================================================== */
+
+		#categories {
+			background-color: var(--gnome-sidebar-background) !important;
+			border-inline-end: 1px solid var(--gnome-sidebar-border-color) !important;
+			box-sizing: border-box !important;
+			margin-inline-start: 0 !important;
+			padding-inline: 12px !important;
+			padding-block-end: 12px !important;
+			width: 264px !important;
+			gap: 0 !important;
+
+			--page-nav-gap: 8px !important;
+			--page-nav-margin-inline-start: 0px !important;
+			--page-nav-margin-block-start: 0px !important;
+			--page-nav-border-color: var(--gnome-sidebar-border-color) !important;
+			--page-nav-hr-background-color: var(--gnome-border-color) !important;
+			--page-nav-heading-logo-size: 20px !important;
+			--page-nav-focus-padding: 2px !important;
+			--page-nav-focus-outline-offset: -2px !important;
+
+			--page-nav-button-gap: 2px !important;
+			--page-nav-button-padding: 9px 12px !important;
+			--page-nav-button-padding-small: 8px !important;
+			--page-nav-button-border-color: 0 !important;
+			--page-nav-button-border-radius: var(--gnome-button-radius) !important;
+			--page-nav-button-border-radius-focused: var(--gnome-button-radius) !important;
+			--page-nav-button-background-color: transparent !important;
+			--page-nav-button-background-color-hover: var(--gnome-hover-color) !important;
+			--page-nav-button-background-color-active: var(--gnome-active-color) !important;
+			--page-nav-button-background-color-selected: var(--gnome-selected-color) !important;
+			--page-nav-button-text-color: var(--gnome-window-color) !important;
+			--page-nav-button-text-color-hover: var(--gnome-window-color) !important;
+			--page-nav-button-text-color-active: var(--gnome-window-color) !important;
+			--page-nav-button-text-color-selected: var(--gnome-window-color) !important;
+			--page-nav-button-indicator-width: 0px !important;
+			--page-nav-button-indicator-background-color: transparent !important;
+
+			@media (max-width: 950px) {
+				width: auto !important;
+				padding-inline: 8px !important;
+			}
+		}
+
+		#categories > hr.nav-separator {
+			width: 100% !important;
+			height: 1px !important;
+			border: 0 !important;
+			background-color: var(--gnome-border-color) !important;
+			margin-block: 6px !important;
+		}
+
+		/* Sidebar headerbar & scrolling area inside moz-page-nav shadow DOM */
+		link[href="chrome://global/content/elements/moz-page-nav.css"] ~ .page-nav-heading-wrapper {
+			min-height: 46px !important;
+			margin-block-start: 0 !important;
+			padding-block: 6px !important;
+			justify-content: center !important;
+			gap: 8px !important;
+
+			> .logo {
+				margin-inline-start: 0 !important;
+			}
+
+			> .page-nav-heading {
+				font-size: 1rem !important;
+				font-weight: 700 !important;
+			}
+		}
+
+		link[href="chrome://global/content/elements/moz-page-nav.css"] ~ nav {
+			padding: 4px 0 2px !important;
+			margin: 0 !important;
+			gap: 10px !important;
+			scrollbar-gutter: auto !important;
+		}
+
+		link[href="chrome://global/content/elements/moz-page-nav.css"] ~ nav hr {
+			margin-block: 4px !important;
+		}
+
+		/* Sidebar nav items inside moz-page-nav-button shadow DOM */
+		link[href="chrome://global/content/elements/moz-page-nav-button.css"] ~ :is(button, a[href]) {
+			font-weight: 500 !important;
+			transition: background-color var(--gnome-animation-time) !important;
+		}
+
+		link[href="chrome://global/content/elements/moz-page-nav-button.css"] ~ button[selected] {
+			font-weight: 600 !important;
+
+			&:hover {
+				background-color: var(--gnome-selected-hover-color) !important;
+			}
+
+			&:hover:active {
+				background-color: var(--gnome-selected-active-color) !important;
+			}
+		}
+
+		/* =====================================================================
+		 * Main Content Pane (AdwPreferencesPage / AdwClamp centered layout)
+		 * ===================================================================== */
+
+		.main-content {
+			--page-space-block-start: 16px !important;
+			--search-container-padding: 12px !important;
+
+			background-color: var(--gnome-window-background) !important;
+			align-items: center !important;
+			padding-block: 0 36px !important;
+			padding-inline: 24px !important;
+			scrollbar-width: thin;
+
+			@media (max-width: 950px) {
+				padding-inline: 16px !important;
+			}
+		}
+
+		.pane-container {
+			width: min(100%, 640px) !important;
+			min-width: 0 !important;
+			margin-inline: auto !important;
+		}
+
+		/* Sticky search header */
+		#search-container {
+			background-color: var(--gnome-window-background) !important;
+			margin-inline-start: 0 !important;
+			width: 100% !important;
+			padding-inline: 0 !important;
+			padding-block: 16px 12px !important;
+			margin-block-end: 8px !important;
+		}
+
+		/* Page header */
+		moz-page-header {
+			display: block;
+			margin-block-end: 4px !important;
+		}
+
+		link[href="chrome://global/content/elements/moz-page-header.css"] ~ .heading {
+			gap: 10px !important;
+
+			> .icon {
+				width: 20px !important;
+				height: 20px !important;
+			}
+
+			> h1 {
+				font-size: 1.467rem !important;
+				font-weight: 800 !important;
+			}
+		}
+
+		/* =====================================================================
+		 * Settings Groups & Boxed Lists (AdwPreferencesGroup)
+		 * ===================================================================== */
+
+		/* Unwrap the outer moz-card that Firefox SRD wraps around every
+		 * setting-group so group titles sit directly on the window background
+		 * above a single elevated boxed list / card (avoiding double borders). */
+		setting-group > moz-card {
+			--card-background-color: transparent !important;
+			--card-border: 0 !important;
+			--card-box-shadow: none !important;
+			--card-padding: 0 !important;
+			--card-padding-inline: 0 !important;
+			--card-padding-block: 0 !important;
+		}
+
+		/* Group headings & descriptions on canvas */
+		setting-group > moz-card > moz-fieldset::part(label),
+		setting-group > moz-fieldset::part(label) {
+			font-size: 1rem !important;
+			font-weight: 700 !important;
+			color: var(--gnome-window-color) !important;
+		}
+
+		setting-control > moz-fieldset::part(label) {
+			font-size: 0.933rem !important;
+			font-weight: 600 !important;
+			color: var(--gnome-window-color) !important;
+		}
+
+		/* Tighter, Adwaita-proportioned spacing inside moz-fieldset shadow DOM */
+		link[href="chrome://global/content/elements/moz-fieldset.css"] ~ fieldset > .description {
+			font-size: var(--font-size-small) !important;
+			color: var(--text-color-deemphasized) !important;
+			margin-block-start: 4px !important;
+		}
+
+		link[href="chrome://global/content/elements/moz-fieldset.css"] ~ fieldset > #inputs {
+			gap: 12px !important;
+		}
+
+		link[href="chrome://global/content/elements/moz-fieldset.css"] ~ fieldset > :is(legend, .description) ~ #inputs {
+			margin-top: 12px !important;
+		}
+
+		/* When a setting-group (or nested fieldset) contains unboxed form
+		 * controls (checkboxes, toggles, selects, radios, inputs, etc.), give
+		 * its #inputs container an elevated Adwaita card surface and prevent
+		 * any inner moz-box-group from double-elevating. */
+		:is(setting-group > moz-card > moz-fieldset, setting-control > moz-fieldset):has(
+			> setting-control:not([hidden]) > :not(
+				[hidden],
+				moz-box-group,
+				moz-box-button,
+				moz-box-link,
+				moz-box-item,
+				moz-card,
+				moz-promo,
+				moz-fieldset,
+				moz-message-bar,
+				security-privacy-card,
+				backup-settings,
+				sync-device-name,
+				update-information,
+				update-state,
+				placeholder-message,
+				browser-language-restart-message
+			)
+		) {
+			--gnome-group-background: transparent;
+			--gnome-group-shadow: none;
+			--gnome-group-outline: 1px solid var(--gnome-border-color);
+			--gnome-box-background: transparent;
+			--gnome-box-shadow: none;
+			--gnome-box-border-width: 1px;
+
+			&::part(inputs) {
+				background-color: var(--gnome-card-background) !important;
+				border-radius: var(--gnome-card-radius) !important;
+				box-shadow: var(--gnome-card-shadow) !important;
+				padding: 16px !important;
+				gap: 14px !important;
+			}
+		}
+
+		/* Boxed lists (AdwPreferencesGroup boxed-list) */
+		moz-box-group {
+			background-color: var(--gnome-group-background) !important;
+			box-shadow: var(--gnome-group-shadow) !important;
+			outline: var(--gnome-group-outline) !important;
+			border-radius: var(--gnome-card-radius) !important;
+			--box-border-radius: var(--gnome-card-radius) !important;
+			--box-border-color: var(--gnome-card-shade-color) !important;
+
+			/* Items inside a moz-box-group share the group's surface and use
+			 * crisp 1px internal row dividers instead of separate cards. */
+			--gnome-box-background: transparent;
+			--gnome-box-shadow: none;
+			--gnome-box-border-width: 1px;
+		}
+
+		/* Box rows (both standalone single-row cards and rows inside moz-box-group) */
+		moz-box-item,
+		moz-box-button,
+		moz-box-link {
+			--box-border-width: var(--gnome-box-border-width) !important;
+			--box-border-color: var(--gnome-card-shade-color) !important;
+			--box-border-radius: var(--gnome-card-radius) !important;
+			--box-padding: 14px 16px !important;
+			--box-button-background-color: transparent !important;
+			--box-button-background-color-hover: var(--gnome-hover-color) !important;
+			--box-button-background-color-active: var(--gnome-active-color) !important;
+			--box-button-text-color: var(--gnome-window-color) !important;
+			--box-button-text-color-hover: var(--gnome-window-color) !important;
+			--box-button-text-color-active: var(--gnome-window-color) !important;
+			--box-icon-fill: var(--gnome-window-color) !important;
+
+			background-color: var(--gnome-box-background) !important;
+			box-shadow: var(--gnome-box-shadow) !important;
+		}
+
+		/* Smooth Adwaita row hover transitions */
+		link[href="chrome://global/content/elements/moz-box-button.css"] ~ button,
+		link[href="chrome://global/content/elements/moz-box-link.css"] ~ .button {
+			transition: background-color var(--gnome-animation-time) !important;
+		}
+
+		/* Standalone cards (e.g. inside AI controls, Privacy, More from Mozilla) */
+		moz-card:not(setting-group > moz-card) {
+			--card-background-color: var(--gnome-card-background) !important;
+			--card-border: 0 !important;
+			--card-border-radius: var(--gnome-card-radius) !important;
+			--card-box-shadow: var(--gnome-card-shadow) !important;
+		}
+
+		/* =====================================================================
+		 * Controls: Toggles, Checkboxes, Radios, Selects, Inputs, Segmented
+		 * ===================================================================== */
+
+		/* Switchers (GtkSwitch) */
+		moz-toggle {
+			--toggle-height: 26px !important;
+			--toggle-width: 48px !important;
+			--input-height: 26px !important;
+			--toggle-border-radius: 24px !important;
+			--toggle-border-width: 0px !important;
+			--toggle-border-color: transparent !important;
+			--toggle-border-color-hover: transparent !important;
+			--toggle-border-color-active: transparent !important;
+			--toggle-background-color: var(--gnome-trough-background) !important;
+			--toggle-background-color-hover: var(--gnome-trough-hover-background) !important;
+			--toggle-background-color-active: var(--gnome-trough-active-background) !important;
+			--toggle-background-color-pressed: var(--gnome-accent-bg) !important;
+			--toggle-background-color-pressed-hover: color-mix(in srgb, var(--gnome-accent-bg), white 10%) !important;
+			--toggle-background-color-pressed-active: color-mix(in srgb, var(--gnome-accent-bg), black 20%) !important;
+			--toggle-dot-height: 22px !important;
+			--toggle-dot-width: 22px !important;
+			--toggle-dot-margin: 2px !important;
+			--toggle-dot-transform-x: 22px !important;
+			--toggle-dot-background-color: #ffffff !important;
+			--toggle-dot-background-color-hover: #ffffff !important;
+			--toggle-dot-background-color-active: #ffffff !important;
+			--toggle-dot-background-color-on-pressed: #ffffff !important;
+		}
+
+		link[href="chrome://global/content/elements/moz-toggle.css"] ~ .toggle-button,
+		link[href="chrome://global/content/elements/moz-toggle.css"] ~ * .toggle-button {
+			border: 0 !important;
+			transition: background-color var(--gnome-animation-time) !important;
+
+			&::before {
+				box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+			}
+		}
+
+		/* Checkboxes & Radios (Adwaita) */
+		moz-checkbox,
+		moz-radio {
+			--input-width: 20px !important;
+			--input-height: 20px !important;
+		}
+
+		input[type="checkbox"],
+		checkbox:not(.treenode-checkbox) > .checkbox-check {
+			appearance: none !important;
+			border: 0 !important;
+			border-radius: 6px !important;
+			color: var(--gnome-window-color) !important;
+			height: 20px !important;
+			width: 20px !important;
+			min-height: 20px !important;
+			min-width: 20px !important;
+			transition: background-color var(--gnome-animation-time), box-shadow var(--gnome-animation-time) !important;
+		}
+
+		input[type="checkbox"]:not(:checked):not(:indeterminate),
+		checkbox:not(.treenode-checkbox) > .checkbox-check:not([checked]) {
+			background-color: transparent !important;
+			box-shadow: inset 0 0 0 2px var(--gnome-trough-background) !important;
+
+			&:hover {
+				box-shadow: inset 0 0 0 2px var(--gnome-trough-hover-background) !important;
+			}
+		}
+
+		input[type="checkbox"]:checked,
+		checkbox:not(.treenode-checkbox) > .checkbox-check[checked] {
+			background-color: var(--gnome-accent-bg) !important;
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M15 3.484l-1-1-7.469 7.516-3.414-3.477-2 2 5.414 5.477 9.469-9.516z'/%3E%3C/svg%3E") !important;
+			background-size: 13px !important;
+			background-repeat: no-repeat !important;
+			background-position: center !important;
+			box-shadow: none !important;
+		}
+
+		input[type="checkbox"]:indeterminate {
+			background-color: var(--gnome-accent-bg) !important;
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect x='3' y='7' width='10' height='2' rx='1' fill='white'/%3E%3C/svg%3E") !important;
+			background-size: 14px !important;
+			background-repeat: no-repeat !important;
+			background-position: center !important;
+			box-shadow: none !important;
+		}
+
+		input[type="radio"],
+		radio > .radio-check {
+			appearance: none !important;
+			border: 0 !important;
+			border-radius: 50% !important;
+			color: var(--gnome-window-color) !important;
+			height: 20px !important;
+			width: 20px !important;
+			min-height: 20px !important;
+			min-width: 20px !important;
+			transition: background-color var(--gnome-animation-time), box-shadow var(--gnome-animation-time) !important;
+		}
+
+		input[type="radio"]:not(:checked),
+		radio > .radio-check:not([selected]) {
+			background-color: transparent !important;
+			box-shadow: inset 0 0 0 2px var(--gnome-trough-background) !important;
+
+			&:hover {
+				box-shadow: inset 0 0 0 2px var(--gnome-trough-hover-background) !important;
+			}
+		}
+
+		input[type="radio"]:checked,
+		radio > .radio-check[selected] {
+			background-color: var(--gnome-accent-bg) !important;
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Ccircle cx='7' cy='7' r='3.5' fill='white'/%3E%3C/svg%3E") !important;
+			background-size: 14px !important;
+			background-repeat: no-repeat !important;
+			background-position: center !important;
+			box-shadow: none !important;
+		}
+
+		/* Dropdowns (moz-select) */
+		moz-select {
+			--select-background-color: var(--gnome-button-background) !important;
+			--select-background-color-hover: var(--gnome-button-hover-background) !important;
+			--select-border-color: transparent !important;
+			--select-border-color-hover: transparent !important;
+			--select-border-color-disabled: transparent !important;
+			--select-border-radius: var(--gnome-button-radius) !important;
+			--select-min-height: var(--gnome-button-size) !important;
+			--select-text-color: var(--gnome-window-color) !important;
+			--select-text-color-hover: var(--gnome-window-color) !important;
+			--select-icon-fill: var(--gnome-window-color) !important;
+		}
+
+		select:not([size], [multiple]) > option {
+			background-color: var(--gnome-menu-background) !important;
+			color: var(--gnome-menu-color) !important;
+		}
+
+		panel-list:not([inxulpanel]),
+		link[href="chrome://global/content/elements/moz-select.css"] ~ panel-list {
+			background-color: var(--gnome-menu-background) !important;
+			color: var(--gnome-menu-color) !important;
+			border: 0 !important;
+			border-radius: var(--gnome-popover-radius) !important;
+			box-shadow: var(--gnome-menu-shadow) !important;
+			padding-block: var(--gnome-menu-padding) !important;
+			--panel-list-background-color: var(--gnome-menu-background) !important;
+			--panel-list-text-color: var(--gnome-menu-color) !important;
+			--panel-list-border-color: transparent !important;
+			--panel-list-border-radius: var(--gnome-popover-radius) !important;
+			--panel-list-box-shadow: var(--gnome-menu-shadow) !important;
+			--panel-list-padding-block: var(--gnome-menu-padding) !important;
+		}
+
+		/* Text & search entries (Adwaita filled entry) */
+		link[href="chrome://global/content/elements/moz-input-common.css"] ~ #input:is([type="search"], [type="text"], [type="password"], [type="url"], [type="email"], [type="number"], [type="tel"]),
+		link[href="chrome://global/content/elements/moz-input-common.css"] ~ * #input:is([type="search"], [type="text"], [type="password"], [type="url"], [type="email"], [type="number"], [type="tel"]),
+		input:is([type="search"], [type="text"], [type="password"], [type="url"], [type="email"], [type="number"], [type="tel"]),
+		textarea {
+			background-color: var(--gnome-entry-background) !important;
+			border: 0 !important;
+			border-radius: var(--gnome-entry-radius) !important;
+			box-shadow: none !important;
+			color: var(--gnome-entry-color) !important;
+			outline: 2px solid transparent !important;
+			transition: outline var(--gnome-animation-time), outline-offset var(--gnome-animation-time) !important;
+
+			&:focus {
+				outline: 2px solid var(--gnome-entry-focused-border-color) !important;
+				outline-offset: -2px !important;
+			}
+		}
+
+		link[href="chrome://global/content/elements/moz-input-common.css"] ~ #input:is([type="search"], [type="text"], [type="password"], [type="url"], [type="email"], [type="number"], [type="tel"]),
+		link[href="chrome://global/content/elements/moz-input-common.css"] ~ * #input:is([type="search"], [type="text"], [type="password"], [type="url"], [type="email"], [type="number"], [type="tel"]) {
+			min-height: var(--gnome-entry-height) !important;
+		}
+
+		/* Segmented control (AdwToggleGroup) */
+		moz-segmented-control {
+			background-color: var(--gnome-trough-background) !important;
+			--segmented-control-border: 0 !important;
+			--segmented-control-border-radius: calc(var(--gnome-button-radius) + 3px) !important;
+			--segmented-control-padding: 3px !important;
+			--button-background-color: transparent !important;
+			--button-background-color-hover: var(--gnome-hover-color) !important;
+			--button-background-color-active: var(--gnome-active-color) !important;
+			--button-background-color-selected: light-dark(#ffffff, rgba(255, 255, 255, 0.14)) !important;
+		}
+
+		/* Visual picker cards (e.g. Appearance theme / icon pickers) */
+		moz-visual-picker-item {
+			--visual-picker-item-border-radius: var(--gnome-card-radius) !important;
+			--visual-picker-item-border-color: var(--gnome-border-color) !important;
+		}
+
+		/* Banners, promos & badges */
+		moz-message-bar {
+			--message-bar-border-radius: var(--gnome-card-radius) !important;
+			--message-bar-border-color: var(--gnome-border-color) !important;
+			--message-bar-background-color: var(--background-color-information) !important;
+			--message-bar-background-color-success: var(--background-color-success) !important;
+			--message-bar-background-color-warning: var(--background-color-warning) !important;
+			--message-bar-background-color-critical: var(--background-color-critical) !important;
+		}
+
+		moz-promo {
+			--promo-background-color: var(--gnome-card-background) !important;
+			--promo-background-color-vibrant: var(--gnome-card-background) !important;
+			--promo-border-color: transparent !important;
+			--promo-border-radius: var(--gnome-card-radius) !important;
+			--promo-message-text-color: var(--gnome-window-color) !important;
+			--promo-message-text-color-vibrant: var(--gnome-window-color) !important;
+			--promo-heading-text-color: var(--gnome-window-color) !important;
+			--promo-heading-text-color-vibrant: var(--gnome-window-color) !important;
+			box-shadow: var(--gnome-card-shadow) !important;
+		}
+
+		moz-badge {
+			--badge-border-radius: 9999px !important;
+			--badge-border-color: var(--gnome-border-color) !important;
+			--badge-background-color: var(--gnome-hover-color) !important;
+			--badge-text-color: var(--gnome-window-color) !important;
+		}
+
+		/* =====================================================================
+		 * Subdialogs & Legacy Lists
+		 * ===================================================================== */
+
+		.dialogOverlay[topmost="true"] {
+			background-color: rgba(0, 0, 0, 0.5) !important;
+		}
+
+		.dialogBox {
+			background-color: var(--gnome-menu-background) !important;
+			border: 0 !important;
+			border-radius: var(--gnome-dialog-radius) !important;
+			box-shadow: var(--gnome-menu-shadow) !important;
+			overflow: hidden !important;
+		}
+
+		.dialogTitleBar {
+			background-color: transparent !important;
+			border-block-end: 1px solid var(--gnome-headerbar-shade-color) !important;
+			min-height: 46px !important;
+			padding: 6px 12px !important;
+		}
+
+		.dialogTitle {
+			font-size: 1rem !important;
+			font-weight: 700 !important;
+			text-align: center !important;
+		}
+
+		richlistbox:not(#categories),
+		tree {
+			background-color: var(--gnome-card-background) !important;
+			border: 1px solid var(--gnome-border-color) !important;
+			border-radius: var(--gnome-card-radius) !important;
+			overflow: hidden !important;
+		}
+
+		richlistitem[selected="true"] {
+			background-color: var(--gnome-view-selected-background) !important;
+			color: var(--gnome-window-color) !important;
+		}
+	}
+}
+
+/* Subdialog inner documents (chrome://browser/content/preferences/dialogs/*.xhtml) */
+@-moz-document url-prefix("chrome://browser/content/preferences/dialogs/"),
+               url("chrome://browser/content/preferences/fxaPairDevice.xhtml"),
+               url("chrome://browser/content/search/addEngine.xhtml") {
+	@media not (forced-colors) {
+		window,
+		dialog {
+			background-color: var(--gnome-menu-background) !important;
+			color: var(--gnome-window-color) !important;
+		}
+	}
+}

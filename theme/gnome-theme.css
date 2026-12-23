@@ -25,6 +25,8 @@
 @import "parts/popups.css";
 @import "parts/popups-contents.css";
 @import "parts/dialogs.css";
+@import "parts/devtools.css";
+@import "parts/library.css";
 
 @import "parts/remove-white-flash.css";
 
@@ -44,6 +46,6 @@
 #customization-footer::before {
 	background: url(../icon.svg) no-repeat;
 	background-size: contain;
-	content: "Firefox GNOME theme v157.1";
+	content: "Firefox GNOME theme v162.0";
 	padding: 9px 9px 9px 50px;
 }

@@ -12,6 +12,11 @@
 	--urlbarview-separator-color: var(--gnome-menu-separator-color) !important;
 
 	/* Result list colors: GNOME keeps the text color on selection */
+	--urlbar-border-radius: var(--gnome-entry-radius) !important;
+	--urlbar-inner-border-radius: calc(var(--gnome-entry-radius) - 3px) !important;
+	--urlbar-box-background-color: var(--gnome-button-background) !important;
+	--urlbar-box-background-color-hover: var(--gnome-button-hover-background) !important;
+	--urlbar-box-background-color-active: var(--gnome-button-active-background) !important;
 	--urlbarview-background-color-hover: var(--gnome-hover-color) !important;
 	--urlbarview-background-color-selected: var(--gnome-selected-color) !important;
 	--urlbarview-text-color-selected: var(--gnome-window-color) !important;
@@ -246,18 +251,114 @@ toolbarspring {
 }
 
 #urlbar .urlbar-icon {
-	margin: 0 !important;
-	height: 100%  !important;
-}
-
-/* 157 turned some of these into HTML images, where height: 100% scales the
- * picture instead of the box. Keep the glyph at icon size and the hit area. */
-#urlbar .urlbar-icon {
 	box-sizing: content-box !important;
 	width: 16px !important;
 	height: 16px !important;
-	padding: 13px !important;
+	padding: 0 !important;
+	margin: 0 !important;
 }
+
+/* Go button is an HTML img whose box serves as both glyph and hit target. */
+#urlbar .urlbar-go-button {
+	box-sizing: border-box !important;
+	width: 28px !important;
+	height: 28px !important;
+	padding: 6px !important;
+	border-radius: var(--urlbar-inner-border-radius) !important;
+	transition: background var(--gnome-animation-time);
+
+	&:not([disabled]):hover {
+		background-color: var(--gnome-hover-color) !important;
+	}
+	&:not([disabled]):hover:active {
+		background-color: var(--gnome-active-color) !important;
+	}
+}
+
+/* Page action buttons & persisted search revert button */
+#page-action-buttons {
+	align-items: center !important;
+	gap: 2px !important;
+}
+
+#urlbar-revert-button-container,
+#urlbar .urlbar-page-action {
+	align-items: center !important;
+	justify-content: center !important;
+	box-sizing: border-box !important;
+	height: 28px !important;
+	min-width: 28px !important;
+	padding: 0 !important;
+	margin-block: 3px !important;
+	margin-inline: 0 !important;
+	border-radius: var(--urlbar-inner-border-radius) !important;
+	background-color: transparent !important;
+	transition: background var(--gnome-animation-time);
+
+	&:not([disabled]):hover {
+		background-color: var(--gnome-hover-color) !important;
+	}
+	&:not([disabled]):hover:active {
+		background-color: var(--gnome-active-color) !important;
+	}
+	&:not([disabled])[open] {
+		background-color: var(--gnome-selected-color) !important;
+
+		&:hover {
+			background-color: var(--gnome-selected-hover-color) !important;
+		}
+	}
+	&:focus-visible {
+		outline: 2px solid var(--gnome-focus-border-color) !important;
+		outline-offset: -2px !important;
+	}
+}
+
+#urlbar-revert-button-container {
+	width: 28px !important;
+	margin-inline: 2px !important;
+}
+
+/* Translations button & locale pill badge */
+#translations-button {
+	&[translationsactive="true"] {
+		width: auto !important;
+		padding-inline: 6px !important;
+		gap: 6px !important;
+	}
+}
+
+#translations-button-icon,
+#translations-button-circle-arrows {
+	margin: 0 !important;
+}
+
+#translations-button-locale[hidden] {
+	display: none !important;
+}
+
+#translations-button-locale:not([hidden]) {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	box-sizing: border-box !important;
+	height: 20px !important;
+	min-width: 22px !important;
+	padding: 0 6px !important;
+	margin: 0 !important;
+	border-radius: 999px !important;
+	font-size: 11px !important;
+	font-weight: 700 !important;
+	line-height: 1 !important;
+	background-color: var(--gnome-accent-bg) !important;
+	color: white !important;
+}
+
+#translations-button:is(:hover, [open]) > #translations-button-locale:not([hidden]) {
+	background-color: var(--gnome-accent-bg) !important;
+	color: white !important;
+}
+
 #notification-popup-box {
 	height: 100%  !important;
 }
@@ -309,6 +410,10 @@ toolbarspring {
 	background-color: var(--gnome-button-hover-background) !important;
 }
 #urlbar-zoom-button {
+	height: 24px !important;
+	margin: 0 2px !important;
+	padding: 0 8px !important;
+	font-size: 12px !important;
 	opacity: 0.8;
 }
 #urlbar-zoom-button:hover {

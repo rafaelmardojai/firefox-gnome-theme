@@ -194,61 +194,68 @@ sidebar-panel-header {
 
 /* Settings lists */
 /* TODO: Move to lists.css */
-.sidebar-panel .customize-group .extensions,
-link[href="chrome://global/content/elements/moz-fieldset.css"] ~ fieldset #inputs {
-	background: var(--gnome-card-background) !important;
-	border: 0 !important;
-	border-radius: var(--gnome-card-radius) !important;
-	box-shadow: var(--gnome-card-shadow);
-	margin-top: 12px !important;
-	padding: 0 !important;
-}
-
-.sidebar-panel {
-	moz-checkbox, moz-radio, .customize-group .extension-item {
-		display: flex !important;
+@-moz-document url("chrome://browser/content/sidebar/sidebar-customize.html") {
+	.sidebar-panel .customize-group .extensions,
+	.sidebar-panel moz-fieldset.customize-group::part(inputs) {
+		background: var(--gnome-card-background) !important;
+		border: 0 !important;
+		border-radius: var(--gnome-card-radius) !important;
+		box-shadow: var(--gnome-card-shadow) !important;
+		margin-top: 12px !important;
 		padding: 0 !important;
-
-		&:not(:last-of-type) {
-			border-bottom: 1px solid var(--gnome-card-shade-color) !important;
-		}
-		&[slot="nested"]:first-of-type {
-			border-top: 1px solid var(--gnome-card-shade-color) !important;
-		}
 	}
-	
-	moz-checkbox, moz-radio {
-		flex-direction: column;
-		justify-content: center;
-		margin-block-start: 0 !important;
-	}
-	
-	.customize-group .extension-item {
-		align-items: center;
-		min-height: 50px !important;
-		padding: 0 12px !important;
-		
-		&:not(:only-child) {
-			border-top: 1px solid var(--gnome-card-shade-color) !important;
-		}
-	}
-}
 
-
-link[href="chrome://global/content/elements/moz-input-common.css"]:has(~ .nested) {
-	& ~ .content-wrapper {
-		margin-inline: 12px;
-		#label {
-			align-items: center;
+	.sidebar-panel {
+		moz-checkbox, moz-radio, .customize-group .extension-item {
 			display: flex !important;
-			gap: var(--gnome-toolbar-spacing);
+			margin-block-start: 0 !important;
+			padding: 0 !important;
+
+			&:not(:last-of-type) {
+				border-bottom: 1px solid var(--gnome-card-shade-color) !important;
+			}
+			&[slot="nested"]:first-of-type {
+				border-top: 1px solid var(--gnome-card-shade-color) !important;
+			}
+		}
+		
+		moz-checkbox, moz-radio {
+			flex-direction: column;
+			justify-content: center;
+		}
+		
+		.customize-group .extension-item {
+			align-items: center;
 			min-height: 50px !important;
+			padding: 0 12px !important;
+			
+			&:not(:only-child) {
+				border-top: 1px solid var(--gnome-card-shade-color) !important;
+			}
 		}
 	}
 
-	& ~ .nested {
-		gap: 0 !important;
-		margin: 0 !important;
+	/* Scope strictly to checkboxes/radios so text/url/password/search inputs
+	 * elsewhere never inherit a 50px label height or 12px horizontal margin. */
+	link[href="chrome://global/content/elements/moz-input-common.css"]:has(~ .content-wrapper #input:is([type="checkbox"], [type="radio"])) {
+		& ~ .content-wrapper {
+			margin-inline: 12px;
+			#label {
+				align-items: center;
+				display: flex !important;
+				gap: var(--gnome-toolbar-spacing);
+				min-height: 50px !important;
+			}
+		}
+
+		& ~ .nested {
+			gap: 0 !important;
+			margin: 0 !important;
+		}
+	}
+
+	.medium-top-margin {
+		margin-block-start: 12px !important;
 	}
 }
 
@@ -316,14 +323,291 @@ moz-promo {
 	color: inherit !important;
 }
 
-/* The rows are drawn as pills. Lists elsewhere in the theme are rounded like
- * tabs and buttons. */
-sidebar-tab-row {
+/* The rows are drawn as pills (including open-tabs hover preview rows in Nova).
+ * Lists elsewhere in the theme are rounded like tabs and buttons. */
+sidebar-tab-row,
+.preview-row {
 	border-radius: var(--gnome-button-radius) !important;
+}
+
+/* Open tabs sidebar: replace Nova's gradient outline on selected pinned tabs
+ * with a clean Adwaita selected surface. */
+.pinned-tabs moz-button.selected::part(button) {
+	background: var(--gnome-selected-color) !important;
+	border-color: transparent !important;
+	color: var(--gnome-window-color) !important;
+	outline: 0 !important;
 }
 
 /* The header of an open card keeps a square bottom edge, so its hover
  * highlight comes out as a half rounded bar. */
 summary[part~="summary"] {
 	border-radius: var(--gnome-button-radius) !important;
+}
+
+/* Passwords sidebar (megalist) */
+@-moz-document url("chrome://global/content/megalist/megalist.html") {
+	:root {
+		--sidebar-box-background: var(--gnome-card-background) !important;
+		--sidebar-box-border: none !important;
+		--sidebar-box-border-color: transparent !important;
+		--sidebar-box-color: var(--gnome-window-color) !important;
+		--card-background-color: var(--gnome-card-background) !important;
+		--card-border-radius: var(--gnome-card-radius) !important;
+		--card-border: none !important;
+		--card-box-shadow: var(--gnome-card-shadow) !important;
+		--text-color-deemphasized: color-mix(in srgb, var(--gnome-window-color) 62%, transparent) !important;
+		--icon-color-information: var(--gnome-accent) !important;
+		--icon-color-success: var(--gnome-success) !important;
+		--icon-color-warning: var(--gnome-warning) !important;
+		--icon-color-critical: var(--gnome-error) !important;
+	}
+
+	.container.sidebar-panel {
+		padding: var(--gnome-content-padding) !important;
+		gap: 0 !important;
+	}
+
+	/* Search bar + overflow menu row */
+	.first-row {
+		gap: var(--gnome-toolbar-spacing) !important;
+		margin-block-end: 10px !important;
+
+		moz-input-search {
+			width: 100% !important;
+		}
+
+		/* Grid gap already spaces the overflow button from the search entry. */
+		#more-options-menubutton {
+			margin-inline-start: 0 !important;
+		}
+	}
+
+	/* Passwords overflow menu items have no icons, so drop the empty icon gutter. */
+	panel-list {
+		--panel-item-button-padding-inline-start: var(--gnome-menu-item-inline-padding) !important;
+		--panel-item-button-padding-inline-start-offset: 0px !important;
+	}
+
+	/* All / Alerts filter: Adwaita segmented view switcher */
+	.second-row {
+		margin-block-end: 10px !important;
+
+		[role="radiogroup"] {
+			background-color: color-mix(in srgb, currentColor 8%, transparent) !important;
+			border-radius: var(--gnome-button-radius) !important;
+			display: flex !important;
+			gap: 3px !important;
+			padding: 3px !important;
+			width: 100% !important;
+			box-sizing: border-box !important;
+		}
+
+		input[type="radio"] {
+			height: 0 !important;
+			margin: 0 !important;
+			opacity: 0 !important;
+			padding: 0 !important;
+			pointer-events: none !important;
+			position: absolute !important;
+			width: 0 !important;
+		}
+
+		label {
+			border-radius: calc(var(--gnome-button-radius) - 3px) !important;
+			color: color-mix(in srgb, var(--gnome-window-color) 72%, transparent) !important;
+			cursor: pointer !important;
+			flex: 1 !important;
+			font-weight: 600 !important;
+			padding: 6px 10px !important;
+			text-align: center !important;
+			transition: background var(--gnome-animation-time), color var(--gnome-animation-time) !important;
+			user-select: none !important;
+
+			&:hover {
+				background-color: var(--gnome-hover-color) !important;
+				color: var(--gnome-window-color) !important;
+			}
+		}
+
+		input[type="radio"]:checked + label {
+			background-color: var(--gnome-card-background) !important;
+			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16) !important;
+			color: var(--gnome-window-color) !important;
+		}
+
+		input[type="radio"]:focus-visible + label {
+			outline: 2px solid var(--gnome-focus-border-color) !important;
+			outline-offset: -2px !important;
+		}
+	}
+
+	/* Cards (password entries, add/edit form, empty state, alert card) */
+	moz-card {
+		background-color: var(--gnome-card-background) !important;
+		border: 0 !important;
+		border-radius: var(--gnome-card-radius) !important;
+		box-shadow: var(--gnome-card-shadow) !important;
+		color: var(--gnome-window-color) !important;
+		--card-padding: 16px !important;
+	}
+
+	password-card {
+		background-color: var(--gnome-card-background) !important;
+		border-radius: var(--gnome-card-radius) !important;
+		box-shadow: var(--gnome-card-shadow) !important;
+		color: var(--gnome-window-color) !important;
+		/* Keep 1px border width for accurate virtual-list height calculation. */
+		border: 1px solid transparent !important;
+		overflow: hidden !important;
+	}
+
+	/* Password card inline rows */
+	.line-item {
+		margin-inline: 6px !important;
+	}
+
+	.line-item[linetype="origin"] {
+		margin-block-start: 6px !important;
+	}
+
+	.line-container {
+		border-radius: var(--gnome-button-radius) !important;
+		transition: background var(--gnome-animation-time) !important;
+	}
+
+	.input-label {
+		color: color-mix(in srgb, var(--gnome-window-color) 58%, transparent) !important;
+		font-size: 0.72em !important;
+		font-weight: 600 !important;
+		letter-spacing: 0.04em !important;
+	}
+
+	.input-container {
+		margin-inline-start: 10px !important;
+		min-width: 0 !important;
+		flex: 1 !important;
+	}
+
+	.value-container {
+		align-items: center !important;
+		column-gap: 8px !important;
+	}
+
+	.fav-icon {
+		border-radius: 4px !important;
+		flex-shrink: 0 !important;
+	}
+
+	/* Keep login-line display values flat and aligned, overriding any input box styles */
+	input.input-field {
+		background: transparent !important;
+		border: 0 !important;
+		border-radius: 0 !important;
+		box-shadow: none !important;
+		height: auto !important;
+		max-height: none !important;
+		outline: 0 !important;
+		padding: 0 !important;
+		margin: 0 !important;
+		line-height: 1.3 !important;
+	}
+
+	link[href="chrome://global/content/megalist/components/login-line/login-line.css"] ~ .line-container .copy-icon {
+		fill: color-mix(in srgb, var(--gnome-window-color) 75%, transparent) !important;
+	}
+
+	.reveal-button-container {
+		padding-inline-end: 6px !important;
+	}
+
+	.edit-line-container {
+		border-top: 1px solid var(--gnome-card-shade-color) !important;
+
+		> .edit-button {
+			margin: 8px 12px !important;
+		}
+	}
+
+	/* Add / Edit / Remove password form (login-form shadow root) */
+	link[href="chrome://global/content/megalist/components/login-form/login-form.css"] ~ moz-card {
+		.field-description {
+			color: color-mix(in srgb, var(--gnome-window-color) 62%, transparent) !important;
+			font-size: 0.85em !important;
+			line-height: 1.35 !important;
+			margin-block: 6px 0 !important;
+		}
+
+		.origin-field-readonly {
+			margin-block-start: 0 !important;
+
+			.origin-input {
+				color: var(--gnome-accent) !important;
+			}
+		}
+
+		/* Keep spacing uniform across Website, Username, and Password fields */
+		moz-input-url,
+		moz-input-text,
+		moz-input-password {
+			margin-block-start: 0 !important;
+		}
+
+		moz-button-group {
+			display: flex !important;
+			gap: var(--gnome-toolbar-spacing) !important;
+			justify-content: flex-end !important;
+			margin-block-start: 8px !important;
+		}
+
+		.delete-login-button-container {
+			margin-block-start: -4px !important;
+		}
+	}
+
+	/* Inline toast notifications & alert banners (Adwaita banner instead of Nova's vertical strip) */
+	moz-message-bar {
+		--message-bar-background-color: color-mix(in srgb, var(--gnome-accent-bg) 16%, var(--gnome-card-background)) !important;
+		--message-bar-background-color-success: color-mix(in srgb, var(--gnome-success-bg) 16%, var(--gnome-card-background)) !important;
+		--message-bar-background-color-warning: color-mix(in srgb, var(--gnome-warning-bg) 18%, var(--gnome-card-background)) !important;
+		--message-bar-background-color-critical: color-mix(in srgb, var(--gnome-error-bg) 18%, var(--gnome-card-background)) !important;
+		--message-bar-border-color: var(--gnome-card-shade-color) !important;
+		--message-bar-border-radius: var(--gnome-card-radius) !important;
+		--message-bar-border-width: 1px !important;
+		--message-bar-text-color: var(--gnome-window-color) !important;
+		--message-bar-text-color-success: var(--gnome-window-color) !important;
+		--message-bar-text-color-warning: var(--gnome-window-color) !important;
+		--message-bar-text-color-critical: var(--gnome-window-color) !important;
+		--message-bar-icon-background-color: transparent !important;
+		--message-bar-icon-background-color-success: transparent !important;
+		--message-bar-icon-background-color-warning: transparent !important;
+		--message-bar-icon-background-color-critical: transparent !important;
+		--message-bar-icon-container-border: none !important;
+		--message-bar-icon-container-border-radius: var(--border-radius-circle) !important;
+		--message-bar-icon-container-height: min-content !important;
+		--message-bar-icon-container-align-items: center !important;
+		--message-bar-icon-container-margin-block-start: 2px !important;
+		--message-bar-icon-container-padding: 0px !important;
+		--message-bar-icon-container-padding-block-start: 0px !important;
+		--message-bar-container-padding-block: 10px !important;
+		--message-bar-container-padding-inline: 12px 8px !important;
+		--message-bar-container-gap: 10px !important;
+		--message-bar-content-padding-block: 0px !important;
+		--message-bar-content-padding-inline: 0px !important;
+		--message-bar-content-gap: 8px 12px !important;
+		--message-bar-close-margin-block-start: -4px !important;
+		--message-bar-close-margin-inline-end: 0px !important;
+		--button-size-icon: 28px !important;
+		margin-block: 0 10px !important;
+		overflow: hidden !important;
+	}
+
+	/* Keep alert bar docked flush to the bottom of a password-card (same shadow root) */
+	link[href="chrome://global/content/megalist/components/password-card/password-card.css"] ~ moz-message-bar {
+		--message-bar-border-radius: 0 0 var(--gnome-card-radius) var(--gnome-card-radius) !important;
+		--message-bar-container-min-height: 34px !important;
+		--message-bar-container-padding-block: 8px !important;
+		--message-bar-container-padding-inline: 12px !important;
+		margin-block: 0 !important;
+	}
 }

@@ -5,14 +5,54 @@
 /* Override vars */
 :root {
 	/* moz-button */
-	--button-border-radius: var(--gnome-button-radius) !important;	
+	--button-border-radius: var(--gnome-button-radius) !important;
 	--button-background-color: var(--gnome-button-background) !important;
-	/* Nova borders secondary buttons with the accent. Adwaita keeps them flat. */
+	/* Nova borders secondary buttons with the accent and tints text violet.
+	 * Adwaita keeps secondary buttons flat with neutral foreground text. */
 	--button-border-color: transparent !important;
-    --button-background-color-hover: var(--gnome-button-hover-background) !important;
+	--button-border-color-hover: transparent !important;
+	--button-border-color-active: transparent !important;
+	--button-border-color-disabled: transparent !important;
+	--button-border-color-selected: transparent !important;
+	--button-background-color-hover: var(--gnome-button-hover-background) !important;
 	--button-background-color-active: var(--gnome-button-active-background) !important;
+	--button-background-color-selected: var(--gnome-button-checked-background) !important;
+	--button-text-color: var(--gnome-window-color) !important;
+	--button-text-color-hover: var(--gnome-window-color) !important;
+	--button-text-color-active: var(--gnome-window-color) !important;
+	--button-text-color-selected: var(--gnome-window-color) !important;
+	/* Nova maps ghost buttons to var(--button-background-color), which turns
+	 * every icon ghost button (e.g. reveal/close) into a filled box when we
+	 * override the base button background above. */
+	--button-background-color-ghost: transparent !important;
 	--button-background-color-ghost-hover: var(--gnome-hover-color) !important;
-    --button-background-color-ghost-active: var(--gnome-active-color) !important;
+	--button-background-color-ghost-active: var(--gnome-active-color) !important;
+	--button-background-color-ghost-selected: var(--gnome-selected-color) !important;
+	--button-text-color-ghost: var(--gnome-window-color) !important;
+	--button-background-color-menu: transparent !important;
+	--button-background-color-menu-hover: var(--gnome-selected-color) !important;
+	--button-background-color-menu-active: var(--gnome-selected-active-color) !important;
+	--button-background-color-menu-selected: var(--gnome-selected-color) !important;
+	--button-text-color-menu: var(--gnome-window-color) !important;
+	--button-background-color-muted: var(--gnome-button-background) !important;
+	--button-background-color-muted-hover: var(--gnome-button-hover-background) !important;
+	--button-background-color-muted-active: var(--gnome-button-active-background) !important;
+	--button-text-color-muted: var(--gnome-window-color) !important;
+	/* Primary (suggested-action) buttons follow the GNOME accent */
+	--button-background-color-primary: var(--gnome-button-suggested-background) !important;
+	--button-background-color-primary-hover: color-mix(in srgb, var(--gnome-button-suggested-background), white 10%) !important;
+	--button-background-color-primary-active: color-mix(in srgb, var(--gnome-button-suggested-background), black 20%) !important;
+	--button-background-color-primary-selected: var(--button-background-color-primary-active) !important;
+	--button-text-color-primary: white !important;
+	--button-text-color-primary-hover: white !important;
+	--button-text-color-primary-active: white !important;
+	/* Destructive buttons */
+	--button-background-color-destructive: var(--gnome-button-destructive-background) !important;
+	--button-background-color-destructive-hover: var(--gnome-button-destructive-hover-background) !important;
+	--button-background-color-destructive-active: var(--gnome-button-destructive-active-background) !important;
+	--button-text-color-destructive: var(--gnome-destructive) !important;
+	--button-text-color-destructive-hover: var(--gnome-destructive) !important;
+	--button-text-color-destructive-active: var(--gnome-destructive) !important;
 	--button-size-icon: var(--gnome-button-size) !important;
 	--button-min-height: var(--gnome-button-size) !important;
 }
@@ -42,7 +82,6 @@ menulist,
 #viewButton,
 .close-icon:not(.tab-close-button),
 button.close,
-.menulist-label-box,
 .expander-down, .expander-up,
 .notification-button,
 #identity-popup-security-expander,
@@ -112,6 +151,19 @@ button.close,
 	}
 	
 	&[_moz-menuactive] {
+		outline: 2px solid var(--gnome-focus-border-color) !important;
+		outline-offset: -2px !important;
+	}
+}
+
+/* Dropdown buttons stay readable when open on elevated popover surfaces */
+menulist:not([disabled]) {
+	&[open],
+	&[open]:hover {
+		background-color: var(--gnome-button-hover-background) !important;
+	}
+
+	&:focus-visible {
 		outline: 2px solid var(--gnome-focus-border-color) !important;
 		outline-offset: -2px !important;
 	}

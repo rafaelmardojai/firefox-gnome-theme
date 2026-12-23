@@ -60,11 +60,49 @@ toolbar .unified-extensions-item {
 
 /* menulist */
 #label-box:not([native]) {
-    font-weight: 400 !important;
+	font-weight: 400 !important;
 	padding: 0 8px;
 }
 dropmarker:not([native]) {
 	margin-right: 8px;
+}
+menulist:not([native]) {
+	&::part(label-box) {
+		font-weight: 400 !important;
+		padding-inline: 12px 6px !important;
+		gap: 6px !important;
+	}
+	&::part(icon) {
+		margin: 0 !important;
+	}
+	&::part(dropmarker) {
+		margin-inline: 0 10px !important;
+		opacity: 0.75 !important;
+	}
+}
+
+.panel-info-button {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	height: var(--gnome-button-size) !important;
+	width: var(--gnome-button-size) !important;
+	min-height: var(--gnome-button-size) !important;
+	min-width: var(--gnome-button-size) !important;
+	padding: 0 !important;
+
+	> .toolbarbutton-icon,
+	> image {
+		box-sizing: content-box !important;
+		width: 16px !important;
+		height: 16px !important;
+		padding: 0 !important;
+		margin: 0 !important;
+	}
+
+	> .toolbarbutton-text {
+		display: none !important;
+	}
 }
 
 /* Bookmark buttons */

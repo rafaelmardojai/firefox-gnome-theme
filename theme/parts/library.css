@@ -1,0 +1,1305 @@
+/* Library window (Bookmarks, History, Downloads) & Bookmark Properties dialog */
+
+@namespace xul "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
+@namespace html "http://www.w3.org/1999/xhtml";
+
+@-moz-document url("chrome://browser/content/places/places.xhtml") {
+	:root#places {
+		background-color: var(--gnome-window-background) !important;
+		color: var(--gnome-window-color) !important;
+
+		/* Align Firefox design tokens with GNOME Adwaita */
+		--background-color-canvas: var(--gnome-window-background) !important;
+		--background-color-box: var(--gnome-card-background) !important;
+		--text-color: var(--gnome-window-color) !important;
+		--text-color-deemphasized: color-mix(in srgb, var(--gnome-window-color) 62%, transparent) !important;
+		--icon-color: var(--gnome-window-color) !important;
+		--border-color: var(--gnome-border-color) !important;
+		--border-radius-small: 6px !important;
+		--border-radius-medium: var(--gnome-button-radius) !important;
+		--border-radius-large: var(--gnome-card-radius) !important;
+		--focus-outline-color: var(--gnome-focus-border-color) !important;
+		--focus-outline: 2px solid var(--gnome-focus-border-color) !important;
+		--download-progress-fill-color: var(--gnome-accent-bg) !important;
+
+		/* Recessed entry surface for fields inside elevated Adwaita cards */
+		--gnome-library-card-entry-bg: color-mix(in srgb, currentColor 5%, transparent);
+		--gnome-library-card-entry-hover-bg: color-mix(in srgb, currentColor 8%, transparent);
+		--gnome-library-card-entry-border: color-mix(in srgb, currentColor 8%, transparent);
+
+		@media (prefers-color-scheme: dark) {
+			--gnome-library-card-entry-bg: color-mix(in srgb, var(--gnome-view-background) 78%, transparent);
+			--gnome-library-card-entry-hover-bg: color-mix(in srgb, var(--gnome-view-background) 58%, transparent);
+			--gnome-library-card-entry-border: color-mix(in srgb, white 7%, transparent);
+		}
+	}
+
+	/* Hide persistent GTK2-style underlined mnemonics */
+	.accesskey {
+		text-decoration: none !important;
+	}
+
+	/* =====================================================================
+	 * Header bar (GNOME 48 layout: Back/Forward | Centered Search | Actions)
+	 * ===================================================================== */
+
+	#placesToolbox {
+		appearance: none !important;
+		background-color: var(--gnome-headerbar-background) !important;
+		border: 0 !important;
+		box-shadow: inset 0 -1px var(--gnome-headerbar-shade-color) !important;
+		transition: background var(--gnome-animation-time);
+	}
+
+	#placesToolbar {
+		appearance: none !important;
+		background: transparent !important;
+		border: 0 !important;
+		display: flex !important;
+		align-items: center !important;
+		gap: var(--gnome-toolbar-spacing) !important;
+		min-height: calc(var(--gnome-button-size) + (var(--gnome-toolbar-padding) * 2)) !important;
+		padding: var(--gnome-toolbar-padding) 10px !important;
+	}
+
+	/* Replace legacy spacer with true centered search bar layout */
+	#libraryToolbarSpacer {
+		display: none !important;
+	}
+
+	/* Navigation buttons (Back / Forward) */
+	#placesToolbar > #back-button {
+		order: 1 !important;
+		margin-inline-end: -2px !important;
+	}
+
+	#placesToolbar > #forward-button {
+		order: 2 !important;
+	}
+
+	#placesToolbar > #back-button,
+	#placesToolbar > #forward-button {
+		appearance: none !important;
+		display: inline-flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+		width: var(--gnome-button-size) !important;
+		min-width: var(--gnome-button-size) !important;
+		height: var(--gnome-button-size) !important;
+		min-height: var(--gnome-button-size) !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		border: 0 !important;
+		border-radius: var(--gnome-button-radius) !important;
+		background-color: transparent !important;
+		color: var(--gnome-window-color) !important;
+		transition: background var(--gnome-animation-time), opacity var(--gnome-animation-time);
+
+		&[hidden] {
+			display: none !important;
+		}
+
+		&:not([disabled]):hover {
+			background-color: var(--gnome-hover-color) !important;
+		}
+
+		&:not([disabled]):active {
+			background-color: var(--gnome-active-color) !important;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--gnome-focus-border-color) !important;
+			outline-offset: -2px !important;
+		}
+
+		&[disabled] {
+			opacity: 0.32 !important;
+		}
+
+		> .toolbarbutton-icon {
+			width: 16px !important;
+			height: 16px !important;
+			margin: 0 !important;
+			padding: 0 !important;
+			fill: currentColor !important;
+			-moz-context-properties: fill, fill-opacity !important;
+		}
+
+		> .toolbarbutton-text {
+			display: none !important;
+		}
+	}
+
+	/* Centered Adwaita search bar */
+	#searchFilter {
+		order: 3 !important;
+		flex: 1 1 320px !important;
+		min-width: 180px !important;
+		max-width: 440px !important;
+		margin: 0 auto !important;
+	}
+
+	link[href="chrome://global/content/elements/moz-input-search.css"] ~ #input[type="search"],
+	link[href="chrome://global/content/elements/moz-input-search.css"] ~ * #input[type="search"] {
+		border-radius: 10px !important;
+		transition: background var(--gnome-animation-time), outline var(--gnome-animation-time) !important;
+
+		&:hover:not(:focus) {
+			background-color: var(--gnome-button-hover-background) !important;
+		}
+
+		&::-moz-search-clear-button {
+			border-radius: 100% !important;
+			opacity: 0.65 !important;
+
+			&:hover {
+				opacity: 1 !important;
+				background-color: var(--gnome-hover-color) !important;
+			}
+		}
+	}
+
+	@media not -moz-pref("gnomeTheme.noThemedIcons") {
+		link[href="chrome://global/content/elements/moz-input-search.css"] ~ #input[type="search"],
+		link[href="chrome://global/content/elements/moz-input-search.css"] ~ * #input[type="search"] {
+			--input-background-icon: var(--gnome-icon-edit-find-symbolic) !important;
+			fill: color-mix(in srgb, var(--gnome-window-color) 62%, transparent) !important;
+		}
+	}
+
+	/* Clear Downloads pill button (Downloads view) */
+	#clearDownloadsButton {
+		order: 4 !important;
+		appearance: none !important;
+		display: inline-flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+		min-height: var(--gnome-button-size) !important;
+		height: var(--gnome-button-size) !important;
+		margin: 0 !important;
+		padding: 0 14px !important;
+		border: 0 !important;
+		border-radius: var(--gnome-button-radius) !important;
+		background-color: var(--gnome-button-background) !important;
+		color: var(--gnome-window-color) !important;
+		font: menu !important;
+		font-weight: 600 !important;
+		transition: background var(--gnome-animation-time), opacity var(--gnome-animation-time);
+
+		&[hidden] {
+			display: none !important;
+		}
+
+		&:not([disabled]):hover {
+			background-color: var(--gnome-button-hover-background) !important;
+		}
+
+		&:not([disabled]):active {
+			background-color: var(--gnome-button-active-background) !important;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--gnome-focus-border-color) !important;
+			outline-offset: -2px !important;
+		}
+
+		&[disabled] {
+			opacity: 0.4 !important;
+		}
+	}
+
+	/* Right-aligned GNOME headerbar menu buttons (Views, Import/Backup, Primary Menu) */
+	#placesMenu {
+		order: 5 !important;
+		appearance: none !important;
+		background: transparent !important;
+		border: 0 !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		display: flex !important;
+		align-items: center !important;
+		gap: 4px !important;
+	}
+
+	#placesMenu > menu {
+		appearance: none !important;
+		-moz-default-appearance: none !important;
+		display: inline-flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+		gap: 2px !important;
+		min-height: var(--gnome-button-size) !important;
+		height: var(--gnome-button-size) !important;
+		min-width: var(--gnome-button-size) !important;
+		margin: 0 !important;
+		padding: 0 8px !important;
+		border: 0 !important;
+		border-radius: var(--gnome-button-radius) !important;
+		background-color: transparent !important;
+		color: var(--gnome-window-color) !important;
+		outline: 0 !important;
+		transition: background var(--gnome-animation-time);
+
+		&[hidden] {
+			display: none !important;
+		}
+
+		&:not([disabled]):hover,
+		&:not([disabled])[_moz-menuactive]:not([open]) {
+			background-color: var(--gnome-hover-color) !important;
+			color: var(--gnome-window-color) !important;
+		}
+
+		&:not([disabled]):hover:active,
+		&:not([disabled])[open] {
+			background-color: var(--gnome-selected-color) !important;
+			color: var(--gnome-window-color) !important;
+		}
+
+		&:not([disabled])[open]:hover {
+			background-color: var(--gnome-selected-hover-color) !important;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--gnome-focus-border-color) !important;
+			outline-offset: -2px !important;
+		}
+
+		&[disabled] {
+			opacity: 0.35 !important;
+		}
+
+		> .menu-icon {
+			width: 16px !important;
+			height: 16px !important;
+			margin: 0 !important;
+			padding: 0 !important;
+			fill: currentColor !important;
+			-moz-context-properties: fill, fill-opacity !important;
+		}
+
+		/* Compact GNOME HIG icon buttons; full descriptions remain in native tooltips */
+		> .menu-text,
+		> .menu-accel-container {
+			display: none !important;
+		}
+
+		&::after {
+			display: inline-flex !important;
+			align-items: center !important;
+			width: 16px !important;
+			height: 16px !important;
+			margin-inline: -2px -4px !important;
+			opacity: 0.65 !important;
+			fill: currentColor !important;
+			-moz-context-properties: fill, fill-opacity !important;
+		}
+	}
+
+	/* Place Views and Import/Backup first, with Organize as the far-right GNOME Primary Menu */
+	#viewMenu {
+		order: 1 !important;
+	}
+
+	#maintenanceButton {
+		order: 2 !important;
+	}
+
+	#organizeButton {
+		order: 3 !important;
+		width: var(--gnome-button-size) !important;
+		padding: 0 !important;
+
+		&::after {
+			display: none !important;
+		}
+	}
+
+	/* Backdrop dimming for headerbar controls */
+	#placesToolbox:-moz-window-inactive {
+		#placesToolbar > #back-button > .toolbarbutton-icon,
+		#placesToolbar > #forward-button > .toolbarbutton-icon,
+		#placesMenu > menu,
+		#clearDownloadsButton {
+			opacity: 0.6 !important;
+		}
+	}
+
+	/* =====================================================================
+	 * Split view: Adwaita Navigation Sidebar + Main Content View
+	 * ===================================================================== */
+
+	#placesView {
+		background-color: var(--gnome-window-background) !important;
+		color: var(--gnome-window-color) !important;
+	}
+
+	/* Adwaita navigation sidebar */
+	#placesList {
+		appearance: none !important;
+		background-color: var(--gnome-sidebar-background) !important;
+		color: var(--gnome-window-color) !important;
+		border: 0 !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		min-width: 200px !important;
+		width: 248px;
+		transition: background var(--gnome-animation-time);
+
+		> treechildren {
+			padding: 8px !important;
+		}
+
+		&:-moz-window-inactive > treechildren {
+			opacity: 0.72 !important;
+		}
+
+		treechildren::-moz-tree-row {
+			background-color: transparent !important;
+			border: 0 !important;
+			border-radius: var(--gnome-button-radius) !important;
+			min-height: 36px !important;
+			outline: 0 !important;
+		}
+
+		treechildren::-moz-tree-row(hover) {
+			background-color: var(--gnome-hover-color) !important;
+		}
+
+		treechildren::-moz-tree-row(selected) {
+			background-color: var(--gnome-selected-color) !important;
+			outline: 0 !important;
+		}
+
+		treechildren::-moz-tree-row(selected, hover) {
+			background-color: var(--gnome-selected-hover-color) !important;
+		}
+
+		treechildren::-moz-tree-row(selected, focus) {
+			background-color: var(--gnome-selected-hover-color) !important;
+			outline: 0 !important;
+		}
+
+		treechildren::-moz-tree-row(selected, focus, hover) {
+			background-color: var(--gnome-selected-active-color) !important;
+		}
+
+		treechildren::-moz-tree-row(current, focus),
+		treechildren::-moz-tree-row(selected, current, focus) {
+			outline: 0 !important;
+		}
+
+		treechildren::-moz-tree-cell {
+			padding-inline: 8px !important;
+		}
+
+		treechildren::-moz-tree-indentation {
+			width: 14px !important;
+		}
+
+		/* Calm, low-noise disclosure chevrons so icons and folder names lead visually */
+		treechildren::-moz-tree-twisty {
+			width: 16px !important;
+			height: 16px !important;
+			padding: 0 !important;
+			margin-inline: 0 2px !important;
+			fill: var(--gnome-window-color) !important;
+			fill-opacity: 0.45 !important;
+		}
+
+		treechildren::-moz-tree-twisty(hover) {
+			fill-opacity: 0.9 !important;
+		}
+
+		treechildren::-moz-tree-twisty(selected),
+		treechildren::-moz-tree-twisty(selected, focus),
+		treechildren::-moz-tree-twisty(selected, focus, open) {
+			fill: var(--gnome-window-color) !important;
+			fill-opacity: 0.78 !important;
+		}
+
+		treechildren::-moz-tree-image {
+			width: 16px !important;
+			height: 16px !important;
+			padding: 0 !important;
+			margin-inline: 0 10px !important;
+			fill: var(--gnome-window-color) !important;
+			fill-opacity: 0.78 !important;
+		}
+
+		treechildren::-moz-tree-image(selected),
+		treechildren::-moz-tree-image(selected, focus),
+		treechildren::-moz-tree-image(selected, focus, open) {
+			fill: var(--gnome-window-color) !important;
+			fill-opacity: 1 !important;
+		}
+
+		treechildren::-moz-tree-cell-text {
+			color: var(--gnome-window-color) !important;
+		}
+
+		/* Subtle weight emphasis for top-level Library landmarks */
+		treechildren::-moz-tree-cell-text(OrganizerQuery_history____v),
+		treechildren::-moz-tree-cell-text(OrganizerQuery_downloads__v),
+		treechildren::-moz-tree-cell-text(OrganizerQuery_tags_______v),
+		treechildren::-moz-tree-cell-text(OrganizerQuery_allbms_____v) {
+			font-weight: 500 !important;
+		}
+
+		treechildren::-moz-tree-cell-text(selected),
+		treechildren::-moz-tree-cell-text(selected, focus) {
+			color: var(--gnome-window-color) !important;
+			font-weight: 600 !important;
+		}
+
+		treechildren::-moz-tree-cell-text(primary, dropOn) {
+			background-color: var(--gnome-view-selected-background) !important;
+			color: var(--gnome-window-color) !important;
+			border-radius: 6px !important;
+		}
+
+		treechildren::-moz-tree-drop-feedback {
+			background-color: var(--gnome-accent-bg) !important;
+			height: 2px !important;
+		}
+	}
+
+	/* Crisp 1px Adwaita sidebar hairline with a 5px resize grab handle */
+	#placesView > splitter {
+		appearance: none !important;
+		width: 5px !important;
+		min-width: 5px !important;
+		max-width: 5px !important;
+		margin-inline: -2px !important;
+		border: 0 !important;
+		padding: 0 !important;
+		outline: 0 !important;
+		position: relative !important;
+		z-index: 2 !important;
+		background: linear-gradient(
+			to right,
+			transparent 2px,
+			var(--gnome-sidebar-border-color) 2px,
+			var(--gnome-sidebar-border-color) 3px,
+			transparent 3px
+		) !important;
+	}
+
+	/* =====================================================================
+	 * Main Content Column View (GNOME Files / Nautilus list view polish)
+	 * ===================================================================== */
+
+	#contentView,
+	#placesViewsBox {
+		background-color: var(--gnome-view-background) !important;
+		color: var(--gnome-window-color) !important;
+	}
+
+	#placeContent {
+		appearance: none !important;
+		background-color: var(--gnome-view-background) !important;
+		color: var(--gnome-window-color) !important;
+		border: 0 !important;
+		margin: 0 !important;
+		padding: 0 !important;
+
+		> treechildren {
+			padding: 8px 10px !important;
+		}
+
+		#placeContentColumns {
+			background-color: color-mix(in srgb, currentColor 2%, var(--gnome-view-background)) !important;
+			border: 0 !important;
+			padding-inline: 10px !important;
+			box-shadow: inset 0 -1px var(--gnome-border-color) !important;
+		}
+
+		#placeContentColumns > treecol {
+			appearance: none !important;
+			background-color: transparent !important;
+			color: color-mix(in srgb, var(--gnome-window-color) 56%, transparent) !important;
+			min-height: 36px !important;
+			padding: 0 10px !important;
+			margin: 0 !important;
+			border: 0 !important;
+			border-inline-start: 1px solid color-mix(in srgb, currentColor 8%, transparent) !important;
+			box-shadow: none !important;
+			font-weight: 600 !important;
+			font-size: 0.86em !important;
+			letter-spacing: 0.01em !important;
+			justify-content: flex-start !important;
+			transition: background var(--gnome-animation-time), color var(--gnome-animation-time);
+
+			&:where([ordinal="1"]) {
+				border-inline-start: 0 !important;
+			}
+
+			&:hover {
+				background-color: var(--gnome-hover-color) !important;
+				color: var(--gnome-window-color) !important;
+			}
+
+			&:hover:active {
+				background-color: var(--gnome-active-color) !important;
+				color: var(--gnome-window-color) !important;
+			}
+
+			&[sortActive="true"] {
+				color: var(--gnome-window-color) !important;
+			}
+		}
+
+		.treecol-sortdirection {
+			width: 16px !important;
+			height: 16px !important;
+			margin-inline-start: 4px !important;
+			opacity: 0.8 !important;
+			fill: currentColor !important;
+			-moz-context-properties: fill, fill-opacity !important;
+		}
+
+		treechildren::-moz-tree-row {
+			background-color: transparent !important;
+			border: 0 !important;
+			border-radius: 10px !important;
+			min-height: 38px !important;
+			outline: 0 !important;
+		}
+
+		treechildren::-moz-tree-row(multicol, odd) {
+			background-color: transparent !important;
+		}
+
+		treechildren::-moz-tree-row(hover) {
+			background-color: var(--gnome-hover-color) !important;
+		}
+
+		treechildren::-moz-tree-row(selected) {
+			background-color: var(--gnome-selected-color) !important;
+			outline: 0 !important;
+		}
+
+		treechildren::-moz-tree-row(selected, hover) {
+			background-color: var(--gnome-selected-hover-color) !important;
+		}
+
+		treechildren::-moz-tree-row(selected, focus) {
+			background-color: var(--gnome-view-selected-background) !important;
+			outline: 0 !important;
+		}
+
+		treechildren::-moz-tree-row(selected, focus, hover) {
+			background-color: var(--gnome-view-selected-hover-background) !important;
+		}
+
+		treechildren::-moz-tree-row(current, focus),
+		treechildren::-moz-tree-row(selected, current, focus) {
+			outline: 0 !important;
+		}
+
+		treechildren::-moz-tree-cell {
+			padding-inline: 10px !important;
+		}
+
+		treechildren::-moz-tree-image {
+			width: 16px !important;
+			height: 16px !important;
+			padding: 0 !important;
+			margin-inline: 0 12px !important;
+			fill: var(--gnome-window-color) !important;
+			fill-opacity: 0.85 !important;
+		}
+
+		treechildren::-moz-tree-image(selected),
+		treechildren::-moz-tree-image(selected, focus),
+		treechildren::-moz-tree-image(selected, focus, open) {
+			fill: var(--gnome-window-color) !important;
+			fill-opacity: 1 !important;
+		}
+
+		treechildren::-moz-tree-cell-text {
+			color: var(--gnome-window-color) !important;
+		}
+
+		treechildren::-moz-tree-cell-text(title, container) {
+			font-weight: 500 !important;
+		}
+
+		/* Deemphasize secondary metadata columns (URL, tags, dates, visit count) */
+		treechildren::-moz-tree-cell-text(url),
+		treechildren::-moz-tree-cell-text(tags),
+		treechildren::-moz-tree-cell-text(date),
+		treechildren::-moz-tree-cell-text(visitCount),
+		treechildren::-moz-tree-cell-text(dateAdded),
+		treechildren::-moz-tree-cell-text(lastModified) {
+			color: color-mix(in srgb, var(--gnome-window-color) 54%, transparent) !important;
+		}
+
+		treechildren::-moz-tree-cell-text(selected),
+		treechildren::-moz-tree-cell-text(selected, focus) {
+			color: var(--gnome-window-color) !important;
+		}
+
+		treechildren::-moz-tree-cell-text(url, selected, focus),
+		treechildren::-moz-tree-cell-text(tags, selected, focus),
+		treechildren::-moz-tree-cell-text(date, selected, focus),
+		treechildren::-moz-tree-cell-text(visitCount, selected, focus),
+		treechildren::-moz-tree-cell-text(dateAdded, selected, focus),
+		treechildren::-moz-tree-cell-text(lastModified, selected, focus) {
+			color: color-mix(in srgb, var(--gnome-window-color) 76%, transparent) !important;
+		}
+
+		treechildren::-moz-tree-separator {
+			border-top: 1px solid var(--gnome-border-color) !important;
+		}
+
+		treechildren::-moz-tree-cell-text(title, separator),
+		treechildren::-moz-tree-cell-text(title, separator, selected, focus) {
+			color: color-mix(in srgb, var(--gnome-window-color) 42%, transparent) !important;
+		}
+
+		treechildren::-moz-tree-cell-text(primary, dropOn) {
+			background-color: var(--gnome-view-selected-background) !important;
+			color: var(--gnome-window-color) !important;
+			border-radius: 6px !important;
+		}
+
+		treechildren::-moz-tree-drop-feedback {
+			background-color: var(--gnome-accent-bg) !important;
+			height: 2px !important;
+		}
+	}
+
+	/* Inline rename text input inside trees */
+	html|input.tree-input {
+		background-color: var(--gnome-view-background) !important;
+		color: var(--gnome-window-color) !important;
+		border: 0 !important;
+		border-radius: 6px !important;
+		outline: 2px solid var(--gnome-focus-border-color) !important;
+		outline-offset: -2px !important;
+		padding: 2px 6px !important;
+	}
+
+	/* =====================================================================
+	 * Downloads View inside Library
+	 * ===================================================================== */
+
+	#downloadsListBox.allDownloadsListBox {
+		appearance: none !important;
+		background-color: var(--gnome-view-background) !important;
+		color: var(--gnome-window-color) !important;
+		border: 0 !important;
+		margin: 0 !important;
+		padding: 10px 14px !important;
+
+		> richlistitem {
+			background-color: transparent !important;
+			color: var(--gnome-window-color) !important;
+			border: 0 !important;
+			border-radius: var(--gnome-card-radius) !important;
+			min-height: 62px !important;
+			padding: 10px 14px !important;
+			margin-block: 2px !important;
+			align-items: center !important;
+			transition: background var(--gnome-animation-time);
+
+			&:hover {
+				background-color: var(--gnome-hover-color) !important;
+			}
+
+			&[selected] {
+				background-color: var(--gnome-selected-color) !important;
+				color: var(--gnome-window-color) !important;
+			}
+		}
+
+		&:focus > richlistitem[selected] {
+			background-color: var(--gnome-view-selected-background) !important;
+			color: var(--gnome-window-color) !important;
+
+			&:hover {
+				background-color: var(--gnome-view-selected-hover-background) !important;
+			}
+		}
+
+		.downloadTypeIcon {
+			margin-inline: 2px 14px !important;
+		}
+
+		.downloadTarget {
+			font-weight: 600 !important;
+			color: var(--gnome-window-color) !important;
+		}
+
+		.downloadDetails {
+			color: color-mix(in srgb, var(--gnome-window-color) 60%, transparent) !important;
+			opacity: 1 !important;
+			margin-top: 2px !important;
+		}
+
+		.downloadButton {
+			padding: 0 4px !important;
+
+			> .button-box {
+				display: flex !important;
+				align-items: center !important;
+				justify-content: center !important;
+				width: var(--gnome-button-size) !important;
+				height: var(--gnome-button-size) !important;
+				padding: 0 !important;
+				border-radius: 100% !important;
+				transition: background var(--gnome-animation-time);
+			}
+
+			&:hover > .button-box {
+				background-color: var(--gnome-button-hover-background) !important;
+			}
+
+			&:hover:active > .button-box {
+				background-color: var(--gnome-button-active-background) !important;
+			}
+		}
+
+		.downloadProgress {
+			height: 6px !important;
+			border-radius: 999px !important;
+			background-color: var(--gnome-trough-background) !important;
+
+			&::-moz-progress-bar {
+				background-color: var(--gnome-accent-bg) !important;
+				border-radius: 999px !important;
+			}
+		}
+	}
+
+	/* =====================================================================
+	 * Adaptive Libadwaita Properties Inspector (#detailsPane)
+	 * Hugs content cleanly with zero wasted height:
+	 * - Empty / multi-select -> slim horizontal status strip
+	 * - Folder -> compact single-row card
+	 * - Bookmark / History -> balanced 2-column property card on wide windows
+	 * ===================================================================== */
+
+	#detailsPane {
+		background-color: var(--gnome-window-background) !important;
+		border-top: 1px solid var(--gnome-border-color) !important;
+		padding: 12px 16px !important;
+		min-height: 0 !important;
+		overflow-y: auto !important;
+
+		&[hidden] {
+			display: none !important;
+		}
+	}
+
+	/* Slim horizontal status bar when nothing or multiple non-URI items are selected */
+	#itemsCountBox:not([hidden]) {
+		flex-direction: row !important;
+		align-items: center !important;
+		justify-content: center !important;
+		gap: 10px !important;
+		padding: 4px 12px !important;
+		min-height: 28px !important;
+
+		> spacer {
+			display: none !important;
+		}
+	}
+
+	#itemsCountText {
+		font-size: 0.92em !important;
+		font-weight: 600 !important;
+		color: var(--gnome-window-color) !important;
+		margin: 0 !important;
+	}
+
+	#selectItemDescription {
+		color: color-mix(in srgb, var(--gnome-window-color) 58%, transparent) !important;
+		font-size: 0.9em !important;
+		margin: 0 !important;
+	}
+
+	/* Elevated Adwaita inspector card */
+	#infoBox:not([hidden]) {
+		background-color: var(--gnome-card-background) !important;
+		border-radius: var(--gnome-card-radius) !important;
+		box-shadow: var(--gnome-card-shadow) !important;
+		padding: 12px 16px !important;
+	}
+
+	#editBookmarkPanelContent {
+		display: grid !important;
+		grid-template-columns: minmax(0, 1fr) !important;
+		column-gap: 16px !important;
+		row-gap: 4px !important;
+		align-items: center !important;
+		padding: 0 !important;
+
+		> label[control] {
+			color: color-mix(in srgb, var(--gnome-window-color) 62%, transparent) !important;
+			font-weight: 600 !important;
+			font-size: 0.82em !important;
+			letter-spacing: 0.01em !important;
+			margin: 8px 0 0 2px !important;
+			justify-self: start !important;
+		}
+
+		/* Remove top margin on the first visible label */
+		> label.editBMPanel_nameRow {
+			margin-top: 0 !important;
+		}
+
+		input[type="text"] {
+			background-color: var(--gnome-library-card-entry-bg) !important;
+			box-shadow: inset 0 0 0 1px var(--gnome-library-card-entry-border) !important;
+			margin: 0 !important;
+			padding: 6px 12px !important;
+			width: 100% !important;
+			transition: background var(--gnome-animation-time), outline var(--gnome-animation-time), box-shadow var(--gnome-animation-time) !important;
+
+			&:hover:not(:focus, [readonly]) {
+				background-color: var(--gnome-library-card-entry-hover-bg) !important;
+			}
+
+			&:focus {
+				box-shadow: none !important;
+			}
+
+			&[readonly] {
+				opacity: 0.78 !important;
+			}
+		}
+
+		> hbox {
+			gap: var(--gnome-toolbar-spacing) !important;
+			align-items: center !important;
+		}
+
+		.expander-up,
+		.expander-down {
+			margin: 0 !important;
+			min-width: var(--gnome-button-size) !important;
+			width: var(--gnome-button-size) !important;
+			min-height: var(--gnome-button-size) !important;
+			height: var(--gnome-button-size) !important;
+			padding: 0 !important;
+
+			> .button-box {
+				appearance: none !important;
+				-moz-default-appearance: none !important;
+				display: flex !important;
+				align-items: center !important;
+				justify-content: center !important;
+				transform: none !important;
+				fill: currentColor !important;
+				-moz-context-properties: fill, fill-opacity !important;
+			}
+
+			> .button-box > .button-icon {
+				width: 16px !important;
+				height: 16px !important;
+				margin: 0 !important;
+				fill: currentColor !important;
+				-moz-context-properties: fill, fill-opacity !important;
+			}
+
+			> .button-box > .button-text {
+				display: none !important;
+			}
+		}
+
+		.caption-label {
+			color: color-mix(in srgb, var(--gnome-window-color) 52%, transparent) !important;
+			font-size: 0.8em !important;
+			line-height: 1.3 !important;
+			margin: 2px 0 0 2px !important;
+			grid-column: auto !important;
+		}
+	}
+
+	/* Compact single-row inline layout when editing a folder (Name only) */
+	#editBookmarkPanelContent:has(.editBMPanel_nameRow:not([hidden])):not(:has(.editBMPanel_locationRow:not([hidden]), .editBMPanel_tagsRow:not([hidden]), .editBMPanel_keywordRow:not([hidden]))) {
+		grid-template-columns: auto 1fr !important;
+		column-gap: 12px !important;
+		row-gap: 0 !important;
+
+		> label.editBMPanel_nameRow {
+			font-size: 0.9em !important;
+			margin: 0 !important;
+			align-self: center !important;
+		}
+	}
+
+	/* Balanced 2-column Libadwaita property grid for bookmarks & history on wide windows */
+	@media (min-width: 720px) {
+		#editBookmarkPanelContent:has(.editBMPanel_nameRow:not([hidden])):has(.editBMPanel_locationRow:not([hidden])) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+
+			> #editBMPanel_itemsCountText {
+				grid-column: 1 / -1 !important;
+				grid-row: 1 !important;
+			}
+
+			> label.editBMPanel_nameRow {
+				grid-column: 1 !important;
+				grid-row: 2 !important;
+				margin-top: 0 !important;
+			}
+
+			> #editBMPanel_namePicker {
+				grid-column: 1 !important;
+				grid-row: 3 !important;
+			}
+
+			> label.editBMPanel_locationRow {
+				grid-column: 2 !important;
+				grid-row: 2 !important;
+				margin-top: 0 !important;
+			}
+
+			> #editBMPanel_locationField {
+				grid-column: 2 !important;
+				grid-row: 3 !important;
+			}
+
+			> label.editBMPanel_tagsRow {
+				grid-column: 1 !important;
+				grid-row: 4 !important;
+				margin-top: 8px !important;
+			}
+
+			> hbox.editBMPanel_tagsRow {
+				grid-column: 1 !important;
+				grid-row: 5 !important;
+			}
+
+			> #tags-field-info {
+				grid-column: 1 !important;
+				grid-row: 6 !important;
+			}
+
+			> label.editBMPanel_keywordRow {
+				grid-column: 2 !important;
+				grid-row: 4 !important;
+				margin-top: 8px !important;
+			}
+
+			> #editBMPanel_keywordField {
+				grid-column: 2 !important;
+				grid-row: 5 !important;
+			}
+
+			> #keyword-field-info {
+				grid-column: 2 !important;
+				grid-row: 6 !important;
+			}
+
+			> #editBMPanel_tagsSelectorRow {
+				grid-column: 1 / -1 !important;
+				grid-row: 7 !important;
+				margin-top: 8px !important;
+			}
+
+			/* If Keyword is hidden, let Tags span full width cleanly */
+			&:not(:has(.editBMPanel_keywordRow:not([hidden]))) {
+				> label.editBMPanel_tagsRow,
+				> hbox.editBMPanel_tagsRow,
+				> #tags-field-info {
+					grid-column: 1 / -1 !important;
+				}
+			}
+		}
+	}
+
+	#editBMPanel_itemsCountText {
+		color: var(--gnome-window-color) !important;
+		font-weight: 600 !important;
+		font-size: 0.92em !important;
+		margin: 0 0 6px 0 !important;
+		justify-self: start !important;
+	}
+
+	#editBMPanel_tagsSelector {
+		appearance: none !important;
+		background-color: var(--gnome-view-background) !important;
+		color: var(--gnome-window-color) !important;
+		border: 1px solid var(--gnome-border-color) !important;
+		border-radius: var(--gnome-button-radius) !important;
+		margin: 0 !important;
+		padding: 6px !important;
+		height: 9.5em !important;
+
+		&:focus-visible {
+			outline: 2px solid var(--gnome-focus-border-color) !important;
+			outline-offset: -2px !important;
+			border-color: transparent !important;
+		}
+
+		> richlistitem {
+			border-radius: 6px !important;
+			padding: 6px 8px !important;
+			min-height: 30px !important;
+			align-items: center !important;
+			gap: 8px !important;
+			color: var(--gnome-window-color) !important;
+
+			&:hover {
+				background-color: var(--gnome-hover-color) !important;
+			}
+
+			&[selected] {
+				background-color: var(--gnome-selected-color) !important;
+				color: var(--gnome-window-color) !important;
+			}
+
+			> image {
+				appearance: none !important;
+				-moz-default-appearance: none !important;
+				width: 18px !important;
+				height: 18px !important;
+				min-width: 18px !important;
+				min-height: 18px !important;
+				margin: 0 !important;
+				border-radius: 5px !important;
+				background-color: transparent !important;
+				box-shadow: inset 0 0 0 2px var(--gnome-trough-background) !important;
+			}
+
+			&:hover > image {
+				box-shadow: inset 0 0 0 2px var(--gnome-trough-hover-background) !important;
+			}
+
+			&[checked="true"] > image {
+				background-color: var(--gnome-accent-bg) !important;
+				box-shadow: none !important;
+				background-image: url("../icons/custom/select-fixed-symbolic.svg") !important;
+				background-size: 12px !important;
+				background-repeat: no-repeat !important;
+				background-position: center !important;
+				fill: white !important;
+				-moz-context-properties: fill !important;
+			}
+
+			> label {
+				margin: 0 !important;
+			}
+		}
+	}
+}
+
+/* =========================================================================
+ * Add / Edit Bookmark & New Folder dialog opened from Library
+ * ========================================================================= */
+@-moz-document url("chrome://browser/content/places/bookmarkProperties.xhtml") {
+	:root#bookmarkproperties {
+		background-color: var(--gnome-menu-background) !important;
+		color: var(--gnome-window-color) !important;
+	}
+
+	.accesskey {
+		text-decoration: none !important;
+	}
+
+	#bookmarkpropertiesdialog {
+		background-color: var(--gnome-menu-background) !important;
+		color: var(--gnome-window-color) !important;
+
+		#editBookmarkPanelContent {
+			margin: 0 !important;
+			padding: 0 0 var(--gnome-dialog-padding) 0 !important;
+			row-gap: 6px !important;
+
+			> label[control] {
+				color: color-mix(in srgb, var(--gnome-window-color) 72%, transparent) !important;
+				font-weight: 600 !important;
+				font-size: 0.88em !important;
+				margin: 0 !important;
+				padding-block: 8px 0 !important;
+
+				&.editBMPanel_nameRow {
+					padding-top: 0 !important;
+				}
+			}
+
+			input[type="text"] {
+				margin: 0 !important;
+				padding: 6px 12px !important;
+			}
+
+			> hbox {
+				gap: var(--gnome-toolbar-spacing) !important;
+				align-items: center !important;
+			}
+
+			#editBMPanel_tagsField,
+			#editBMPanel_folderMenuList {
+				margin-inline-end: 0 !important;
+			}
+
+			.expander-up,
+			.expander-down {
+				margin: 0 !important;
+				min-width: var(--gnome-button-size) !important;
+				width: var(--gnome-button-size) !important;
+				min-height: var(--gnome-button-size) !important;
+				height: var(--gnome-button-size) !important;
+				padding: 0 !important;
+
+				> .button-box {
+					appearance: none !important;
+					-moz-default-appearance: none !important;
+					transform: none !important;
+				}
+
+				> .button-box > .button-text {
+					display: none !important;
+				}
+			}
+
+			/* bookmarkProperties.xhtml CSP omits data: from img-src; keep chrome:// arrows */
+			.expander-down > .button-box {
+				list-style-image: url("chrome://global/skin/icons/arrow-down.svg") !important;
+			}
+
+			.expander-up > .button-box {
+				list-style-image: url("chrome://global/skin/icons/arrow-up.svg") !important;
+			}
+
+			.caption-label {
+				color: color-mix(in srgb, var(--gnome-window-color) 56%, transparent) !important;
+				font-size: 0.84em !important;
+				margin: 0 0 2px 2px !important;
+			}
+		}
+
+		#editBMPanel_folderTree {
+			background-color: var(--gnome-card-background) !important;
+			color: var(--gnome-window-color) !important;
+			border: 1px solid var(--gnome-border-color) !important;
+			border-radius: var(--gnome-menu-radius) !important;
+			padding: 4px !important;
+			margin: 0 !important;
+			overflow: hidden !important;
+
+			&:focus-visible {
+				outline: 2px solid var(--gnome-focus-border-color) !important;
+				outline-offset: -2px !important;
+				border-color: transparent !important;
+			}
+
+			treecols,
+			treecol {
+				min-height: 0 !important;
+				height: 0 !important;
+				max-height: 0 !important;
+				padding: 0 !important;
+				margin: 0 !important;
+				border: 0 !important;
+				background: transparent !important;
+				box-shadow: none !important;
+				overflow: hidden !important;
+			}
+
+			treechildren::-moz-tree-row {
+				border: 0 !important;
+				border-radius: var(--gnome-menu-radius) !important;
+				min-height: 30px !important;
+				outline: 0 !important;
+			}
+
+			treechildren::-moz-tree-row(hover) {
+				background-color: var(--gnome-hover-color) !important;
+			}
+
+			treechildren::-moz-tree-row(selected),
+			treechildren::-moz-tree-row(selected, focus) {
+				background-color: var(--gnome-view-selected-background) !important;
+				outline: 0 !important;
+			}
+
+			treechildren::-moz-tree-row(selected, hover),
+			treechildren::-moz-tree-row(selected, focus, hover) {
+				background-color: var(--gnome-view-selected-hover-background) !important;
+				outline: 0 !important;
+			}
+
+			treechildren::-moz-tree-row(current, focus),
+			treechildren::-moz-tree-row(selected, current, focus) {
+				outline: 0 !important;
+			}
+
+			treechildren::-moz-tree-cell {
+				padding-inline: 6px !important;
+			}
+
+			treechildren::-moz-tree-image {
+				margin-inline-end: 6px !important;
+			}
+
+			treechildren::-moz-tree-cell-text(selected),
+			treechildren::-moz-tree-cell-text(selected, focus),
+			treechildren::-moz-tree-image(selected),
+			treechildren::-moz-tree-image(selected, focus),
+			treechildren::-moz-tree-image(selected, focus, open),
+			treechildren::-moz-tree-twisty(selected),
+			treechildren::-moz-tree-twisty(selected, focus),
+			treechildren::-moz-tree-twisty(selected, focus, open) {
+				color: var(--gnome-window-color) !important;
+				fill: var(--gnome-window-color) !important;
+			}
+		}
+
+		#editBMPanel_tagsSelector {
+			appearance: none !important;
+			background-color: var(--gnome-card-background) !important;
+			color: var(--gnome-window-color) !important;
+			border: 1px solid var(--gnome-border-color) !important;
+			border-radius: var(--gnome-menu-radius) !important;
+			padding: 6px !important;
+			margin: 0 !important;
+
+			> richlistitem {
+				border-radius: 6px !important;
+				padding: 6px 8px !important;
+				margin-bottom: 2px !important;
+				min-height: 30px !important;
+				align-items: center !important;
+				gap: 8px !important;
+
+				&:hover {
+					background-color: var(--gnome-hover-color) !important;
+				}
+
+				&[selected] {
+					background-color: var(--gnome-selected-color) !important;
+					color: var(--gnome-window-color) !important;
+				}
+
+				> image {
+					appearance: none !important;
+					-moz-default-appearance: none !important;
+					width: 18px !important;
+					height: 18px !important;
+					min-width: 18px !important;
+					min-height: 18px !important;
+					margin: 0 !important;
+					border-radius: 5px !important;
+					background-color: transparent !important;
+					box-shadow: inset 0 0 0 2px var(--gnome-trough-background) !important;
+				}
+
+				&[checked="true"] > image {
+					background-color: var(--gnome-accent-bg) !important;
+					box-shadow: none !important;
+					background-image: url("../icons/custom/select-fixed-symbolic.svg") !important;
+					background-size: 12px !important;
+					background-repeat: no-repeat !important;
+					background-position: center !important;
+					fill: white !important;
+					-moz-context-properties: fill !important;
+				}
+			}
+		}
+	}
+}

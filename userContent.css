@@ -3,7 +3,9 @@
 @import "theme/colors/dark.css";
 
 @import "theme/pages/common.css";
+@import "theme/pages/devtools.css";
 @import "theme/pages/newtab.css";
+@import "theme/pages/preferences.css";
 @import "theme/pages/privatebrowsing.css";
 @import "theme/pages/split-view.css";
 

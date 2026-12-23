@@ -2,7 +2,7 @@
 
 @namespace xul "http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul";
 
-menupopup:where(:not(.in-menulist)), panel:not(.autoscroller) {
+menupopup:where(:not(.in-menulist)), panel:not(.autoscroller), panel-list {
 	--gnome-menu-item-block-padding: 4px;
 	--gnome-menu-item-inline-padding: 12px;
 	--gnome-menu-item-padding: var(--gnome-menu-item-block-padding) var(--gnome-menu-item-inline-padding);
@@ -19,6 +19,21 @@ menupopup:where(:not(.in-menulist)), panel:not(.autoscroller) {
 	--panel-padding-block: var(--gnome-menu-padding) !important;
 	--panel-box-shadow: var(--gnome-menu-shadow) !important;
 	--panel-separator-color: var(--gnome-menu-separator-color) !important;
+	--panel-separator-padding: var(--gnome-menu-padding) 0 !important;
+	--popup-border-radius: var(--gnome-popover-radius) !important;
+	--popup-border-color: var(--gnome-menu-border-color) !important;
+	--panel-menuitem-border-radius: var(--gnome-menu-item-radius) !important;
+	--panel-menuitem-margin: var(--gnome-menu-item-margin) !important;
+	--panel-menuitem-padding: var(--gnome-menu-item-padding) !important;
+	--panel-menuitem-padding-inline: var(--gnome-menu-item-inline-padding) !important;
+
+	/* panel-list surface (HTML popover menus used in sidebars and Firefox 157–162 UI) */
+	--panel-list-background-color: var(--gnome-menu-background) !important;
+	--panel-list-text-color: var(--gnome-menu-color) !important;
+	--panel-list-border-color: transparent !important;
+	--panel-list-border-radius: var(--gnome-popover-radius) !important;
+	--panel-list-box-shadow: var(--gnome-menu-shadow) !important;
+	--panel-list-padding-block: var(--gnome-menu-padding) !important;
 
 	/* Menu items (shared by context menus and popovers since Firefox 156) */
 	--menuitem-padding: var(--gnome-menu-item-padding) !important;
@@ -38,12 +53,29 @@ menupopup:where(:not(.in-menulist)), panel:not(.autoscroller) {
 	--button-background-color-active: var(--gnome-selected-active-color) !important;
 	--button-background-color-ghost-hover: var(--gnome-selected-color) !important;
 	--button-background-color-ghost-active: var(--gnome-selected-active-color) !important;
+	--button-background-color-menu: transparent !important;
+	--button-background-color-menu-hover: var(--gnome-selected-color) !important;
+	--button-background-color-menu-active: var(--gnome-selected-active-color) !important;
+	--button-text-color-menu: var(--gnome-menu-color) !important;
+	--button-text-color-menu-hover: var(--gnome-menu-color) !important;
+	--button-text-color-menu-active: var(--gnome-menu-color) !important;
 
 	/* Panel item buttons */
 	--panel-item-padding: var(--gnome-menu-item-padding) !important;
 	--panel-item-button-border-radius: var(--gnome-menu-item-radius) !important;
 	--panel-item-button-margin: var(--gnome-menu-item-margin) !important;
 	--panel-item-button-padding: var(--gnome-menu-item-padding) !important;
+	--panel-item-button-padding-inline-start: calc(var(--gnome-menu-item-inline-padding) + var(--icon-size, 16px)) !important;
+	--panel-item-button-padding-inline-start-offset: 8px !important;
+}
+
+panel-list:not([inxulpanel]) {
+	border: 0 !important;
+}
+
+panel-item::part(button) {
+	align-items: center !important;
+	min-height: 32px !important;
 }
 
 panel:not([remote]) {
@@ -52,48 +84,128 @@ panel:not([remote]) {
 }
 
 /* The popup takes the page's colour scheme, so the list keeps FieldText
- * while the panel is painted with the menu surface. */
+ * while the panel is painted with the menu surface. Firefox 159+ also renders
+ * autocomplete rows via <autocomplete-row-item> with Nova pill radii and
+ * double padding; restyle it to match Adwaita popovers. */
+#PopupAutoComplete {
+	--panel-padding: var(--gnome-menu-padding) 0 !important;
+	--button-text-color: var(--gnome-menu-color) !important;
+	--button-text-color-hover: var(--gnome-menu-color) !important;
+	--button-text-color-active: var(--gnome-menu-color) !important;
+	--button-icon-fill: currentColor !important;
+	--text-color-deemphasized: color-mix(in srgb, var(--gnome-menu-color) 62%, transparent) !important;
+}
+
 #PopupAutoComplete .autocomplete-richlistbox {
 	color: inherit !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	scrollbar-gutter: auto !important;
+
+	&:not([pointerselected]) > richlistitem.autocomplete-row-item[selected] > autocomplete-row-item:not([subfocused]) {
+		background-color: var(--gnome-selected-color) !important;
+		border-color: transparent !important;
+		outline: 2px solid var(--gnome-focus-border-color) !important;
+		outline-offset: -2px !important;
+	}
+}
+
+#PopupAutoComplete > .autocomplete-richlistbox > richlistitem.autocomplete-row-item {
+	padding-inline: var(--gnome-menu-padding) !important;
+	margin-block-end: 0 !important;
+
+	&[footer]:not(:first-child) {
+		border-block-start: 1px solid var(--gnome-menu-separator-color) !important;
+		margin-block-start: var(--gnome-menu-padding) !important;
+		padding-block-start: var(--gnome-menu-padding) !important;
+	}
+
+	> autocomplete-row-item {
+		border: 0 !important;
+		border-radius: var(--gnome-menu-item-radius) !important;
+		--row-item-border-radius: var(--gnome-menu-item-radius) !important;
+		--row-item-padding: 6px var(--gnome-menu-item-inline-padding) !important;
+		--row-item-column-gap: 8px !important;
+		--button-background-color-ghost-hover: var(--gnome-hover-color) !important;
+		--button-background-color-ghost-active: var(--gnome-active-color) !important;
+	}
+}
+
+#PopupAutoComplete > .autocomplete-richlistbox > .autocomplete-richlistitem:not([type="loginsFooter"]) {
+	border-radius: var(--gnome-menu-item-radius) !important;
+	margin-inline: var(--gnome-menu-padding) !important;
+	padding: var(--gnome-menu-item-padding) !important;
 }
 
 /* Menus */
 menupopup:where(:not(.in-menulist)) {
+	--panel-padding: var(--gnome-menu-padding) 0 !important;
 	appearance: none !important;	
 	color: var(--gnome-window-color) !important;
 }
 
 menulist > menupopup {
-	appearance: auto !important;
-	color: revert !important;
-	background: revert !important;
+	appearance: none !important;
+	--panel-background-color: var(--gnome-menu-background) !important;
+	--panel-text-color: var(--gnome-menu-color) !important;
+	--panel-border-color: var(--gnome-menu-border-color) !important;
+	--panel-border-radius: var(--gnome-popover-radius) !important;
+	--panel-padding: var(--gnome-menu-padding) 0 !important;
+	--panel-box-shadow: var(--gnome-menu-shadow) !important;
+	color: var(--gnome-menu-color) !important;
+	background: transparent !important;
+	max-height: 360px !important;
+}
+
+menulist > menupopup::part(content),
+menulist > menupopup::part(arrowscrollbox) {
+	max-height: 360px !important;
+}
+
+menulist > menupopup::part(arrowscrollbox-scrollbox) {
+	max-height: 348px !important;
 }
 
 menulist > menupopup menuitem {
-	appearance: auto !important;
-	color: revert !important;
-	background: revert !important;
-	background-color: revert !important;
-	min-height: revert !important;
-	padding-inline-end: revert !important;
-	margin-inline: revert !important;
-	opacity: revert !important;
+	appearance: none !important;
+	color: var(--gnome-menu-color) !important;
+	background-color: transparent !important;
+	border-radius: var(--gnome-menu-radius) !important;
+	min-height: 32px !important;
+	padding: 4px 12px !important;
+	margin: 0 var(--gnome-menu-padding) !important;
 	font-weight: normal !important;
 }
 
+menulist > menupopup menuitem[selected="true"]:not([_moz-menuactive]) {
+	background-color: var(--gnome-hover-color) !important;
+	color: var(--gnome-menu-color) !important;
+}
+
 menulist > menupopup menuitem[_moz-menuactive]:not([disabled]) {
-	color: revert !important;
-	background: revert !important;
-	background-color: revert !important;
-	outline: revert !important;
+	color: var(--gnome-menu-color) !important;
+	background-color: var(--gnome-selected-color) !important;
+	outline: 0 !important;
+}
+
+menulist > menupopup menuitem[selected="true"][_moz-menuactive]:not([disabled]) {
+	background-color: var(--gnome-selected-hover-color) !important;
+}
+
+menulist > menupopup menuitem .menu-icon {
+	height: 16px !important;
+	width: 16px !important;
+	margin-inline-end: 8px !important;
 }
 
 menulist > menupopup menuseparator {
-	padding: revert !important;
+	padding: var(--gnome-menu-padding) 0 !important;
 }
 
 menulist > menupopup menucaption {
-	color: revert !important;
+	color: var(--gnome-menu-color) !important;
+	padding: 4px 12px !important;
+	margin: 0 var(--gnome-menu-padding) !important;
 }
 
 menuseparator {
@@ -143,11 +255,14 @@ menuitem {
 }
 
 menu, menuitem {
-	margin-inline: 0 !important;
 	&:where([_moz-menuactive]:not([disabled])) {
 		color: currentColor;
 		background-color: transparent !important;
 	}
+}
+
+menupopup:where(:not(.in-menulist)) > :is(menu, menuitem, menucaption, menugroup) {
+	margin-inline: var(--gnome-menu-padding) !important;
 }
 
 menuitem[disabled]:hover, menupopup menu[disabled]:hover {
@@ -211,7 +326,7 @@ panel toolbarseparator {
 
 /* Menu buttons */
 menuitem, menupopup menu, panelview .toolbarbutton-1,
-.subviewbutton:not(#appMenu-fxa-label2, .toolbaritem-combined-buttons, .remote-tabs-close-button),
+.subviewbutton:not(#appMenu-fxa-label2, #appMenu-nova-fxa-label, .toolbaritem-combined-buttons, .remote-tabs-close-button),
 .widget-overflow-list .toolbarbutton-1 {
 	color: var(--gnome-window-color) !important;
 	min-height: 32px !important;
