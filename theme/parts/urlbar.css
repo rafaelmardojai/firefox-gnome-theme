@@ -93,10 +93,10 @@ toolbarspring {
 
 /* URL bar results */
 .urlbarView {
-	background: transparent !important;
+	background: --gnome-menu-background !important;
 	color: var(--gnome-window-color) !important;
 	margin: 12px 0 0 0 !important;
-    position: absolute !important;
+    position: 10px !important;
 	width: 100% !important;
 	/* 157 pads the top for its joint background. With overflow: clip that
 	 * leaves the box taller than the body and clips the body's shadow. */
@@ -108,7 +108,7 @@ toolbarspring {
 /* 157 paints a joint background behind the input and the view, with a violet
  * shadow. GNOME keeps the popover a surface of its own. */
 .urlbarView-background {
-	background: transparent !important;
+	background: --gnome-menu-background !important;
 	box-shadow: none !important;
 	border: 0 !important;
 }
